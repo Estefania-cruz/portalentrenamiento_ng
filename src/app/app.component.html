@@ -1,0 +1,13 @@
+<div class="min-h-screen flex flex-col bg-gray-100 text-slate-900 overflow-x-hidden">
+
+  <app-header *ngIf="showHeader"></app-header>
+  <app-navbar *ngIf="showNavbar"></app-navbar>
+
+  <main class="flex-grow w-full font-sans">
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-footer *ngIf="showHeader" class="z-50"></app-footer>
+  <app-footer *ngIf="showNavbar" class="z-49"></app-footer>
+
+</div>

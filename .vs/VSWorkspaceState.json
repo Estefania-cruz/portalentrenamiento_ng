@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\features",
+    "\\src\\app\\features\\home",
+    "\\src\\app\\features\\home\\home-ejecutivos",
+    "\\src\\app\\features\\supervisor",
+    "\\src\\app\\features\\supervisor\\capacitaciones-programadas",
+    "\\src\\app\\features\\supervisor\\historial-capacitaciones",
+    "\\src\\environments"
+  ],
+  "SelectedNode": "\\src\\app\\features\\supervisor\\capacitaciones-programadas\\capacitaciones-programadas.component.html",
+  "PreviewInSolutionExplorer": false
+}

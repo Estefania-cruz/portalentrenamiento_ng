@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+@layer utilities {
+  .menu-scroll {
+    max-height: 15rem;
+    /* Máxima altura del menú */
+    overflow-y: auto;
+    /* Habilitar desplazamiento */
+    scrollbar-width: thin;
+    /* Scroll delgado */
+  }
+
+  .menu-transition {
+    transition: all 0.3s ease-in-out;
+  }
+}
+
+.text-brand-gray-O {
+  --tw-text-opacity: 1;
+  color: rgb(89 90 82 / var(--tw-text-opacity, 1));
+}
+
+.font-bold-efv {
+  font-weight: 700 !important;
+}
+/* Estilos globales para la exportación limpia a PDF */
+.impresion-pdf-modo {
+  background-color: #ffffff !important;
+  width: 100% !important;
+  max-width: 210mm !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Evita cortes bruscos solo en elementos clave */
+.impresion-pdf-modo .bg-white {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}

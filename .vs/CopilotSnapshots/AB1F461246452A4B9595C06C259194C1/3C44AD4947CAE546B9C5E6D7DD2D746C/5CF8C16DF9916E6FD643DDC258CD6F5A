@@ -1,0 +1,67 @@
+﻿<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+  <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+    <div  class="animate-fade-in w-full text-left">
+
+      <header class="mb-12">
+        <h1 class="text-4xl font-black text-on-surface tracking-tighter mb-2 uppercase">Capacitación Activa</h1>
+      </header>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-12">
+        <div class="bg-brand-red p-8 text-white">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+            <div class="flex-grow">
+              <div class="flex items-center flex-wrap gap-4">
+                <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight">Capacitación ventas {{ numeroCapacitacion }}</h3>
+
+                <div class="flex gap-2">
+                  <button class="px-3 py-1.5 bg-white text-brand-red rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                      Terminar Sesión
+                  </button>
+
+                  <button class="px-3 py-1.5 bg-black/20 text-white border border-white/30 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-black/30 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M18 8.5c1.5 1 1.5 5 0 6M3 14.5v-5a1 1 0 0 1 1-1h3l5-3.5v13L7 14.5H4a1 1 0 0 1-1-1z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M7 8.5v7M21 7c2.5 2 2.5 8 0 10"/>
+                    </svg>
+                      Mensaje Global
+                  </button>
+                </div>
+
+              </div>
+              <div class="flex items-center gap-2 mt-2 text-white/80">
+                <svg class="w-8 h-8" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8.5 19v-1.5a4 4 0 0 1 8 0V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="5.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M2 19v-1a3.5 3.5 0 0 1 5.5-2.872" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="19.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M23 19v-1a3.5 3.5 0 0 0-5.5-2.872" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="text-sm font-bold"><strong>{{ numEjecutivos }}</strong> Ejecutivos participando</span>
+              </div>
+            </div>
+
+            <div class="bg-white/20 px-3 py-2 rounded-xl border border-white/30 flex items-center gap-2 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="3.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.5 10.5L19 19"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 18v2.5M18.5 15.5H21"/>
+              </svg>
+              <span class="font-bold tracking-widest uppercase text-sm whitespace-nowrap">{{ llaveCapacitacion }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-50 transition-colors">
+          <div _ngcontent-ng-c622185697="" class="flex items-center gap-5"><div _ngcontent-ng-c622185697="" class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined">person</span></div><div _ngcontent-ng-c622185697=""><p _ngcontent-ng-c622185697="" class="text-base font-black text-on-surface uppercase leading-tight">Juan Pérez</p><p _ngcontent-ng-c622185697="" class="text-xs text-secondary font-medium mt-0.5">55 1234 5678</p></div></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-8"><div _ngcontent-ng-c622185697="" class="text-right hidden sm:block"><p _ngcontent-ng-c622185697="" class="text-[9px] font-bold text-secondary uppercase tracking-[0.2em] mb-1">Actividad Actual</p><p _ngcontent-ng-c622185697="" class="text-xs font-bold text-on-surface uppercase">Módulo 1: Introducción</p></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-3"><div _ngcontent-ng-c622185697="" class="flex items-center gap-1.5 bg-red-50 px-4 py-2 rounded-xl border border-primary/10"><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-secondary uppercase tracking-widest mr-1">Score:</span><span _ngcontent-ng-c622185697="" class="text-xl font-black text-primary">85</span><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-primary/60 uppercase">pts</span></div><button _ngcontent-ng-c622185697="" title="Enviar mensaje" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-secondary hover:bg-secondary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">chat</span></button><button _ngcontent-ng-c622185697="" title="Remover de sesión" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-400 hover:bg-primary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">person_remove</span></button></div></div></div><div _ngcontent-ng-c622185697="" class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-50 transition-colors"><div _ngcontent-ng-c622185697="" class="flex items-center gap-5"><div _ngcontent-ng-c622185697="" class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined">person</span></div><div _ngcontent-ng-c622185697=""><p _ngcontent-ng-c622185697="" class="text-base font-black text-on-surface uppercase leading-tight">María García</p><p _ngcontent-ng-c622185697="" class="text-xs text-secondary font-medium mt-0.5">55 2345 6789</p></div></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-8"><div _ngcontent-ng-c622185697="" class="text-right hidden sm:block"><p _ngcontent-ng-c622185697="" class="text-[9px] font-bold text-secondary uppercase tracking-[0.2em] mb-1">Actividad Actual</p><p _ngcontent-ng-c622185697="" class="text-xs font-bold text-on-surface uppercase">Módulo 2: Objeciones</p></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-3"><div _ngcontent-ng-c622185697="" class="flex items-center gap-1.5 bg-red-50 px-4 py-2 rounded-xl border border-primary/10"><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-secondary uppercase tracking-widest mr-1">Score:</span><span _ngcontent-ng-c622185697="" class="text-xl font-black text-primary">92</span><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-primary/60 uppercase">pts</span></div><button _ngcontent-ng-c622185697="" title="Enviar mensaje" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-secondary hover:bg-secondary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">chat</span></button><button _ngcontent-ng-c622185697="" title="Remover de sesión" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-400 hover:bg-primary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">person_remove</span></button></div></div></div><div _ngcontent-ng-c622185697="" class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-50 transition-colors"><div _ngcontent-ng-c622185697="" class="flex items-center gap-5"><div _ngcontent-ng-c622185697="" class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined">person</span></div><div _ngcontent-ng-c622185697=""><p _ngcontent-ng-c622185697="" class="text-base font-black text-on-surface uppercase leading-tight">Carlos López</p><p _ngcontent-ng-c622185697="" class="text-xs text-secondary font-medium mt-0.5">55 3456 7890</p></div></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-8"><div _ngcontent-ng-c622185697="" class="text-right hidden sm:block"><p _ngcontent-ng-c622185697="" class="text-[9px] font-bold text-secondary uppercase tracking-[0.2em] mb-1">Actividad Actual</p><p _ngcontent-ng-c622185697="" class="text-xs font-bold text-on-surface uppercase">Módulo 1: Introducción</p></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-3"><div _ngcontent-ng-c622185697="" class="flex items-center gap-1.5 bg-red-50 px-4 py-2 rounded-xl border border-primary/10"><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-secondary uppercase tracking-widest mr-1">Score:</span><span _ngcontent-ng-c622185697="" class="text-xl font-black text-primary">78</span><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-primary/60 uppercase">pts</span></div><button _ngcontent-ng-c622185697="" title="Enviar mensaje" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-secondary hover:bg-secondary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">chat</span></button><button _ngcontent-ng-c622185697="" title="Remover de sesión" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-400 hover:bg-primary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">person_remove</span></button></div></div></div><div _ngcontent-ng-c622185697="" class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-50 transition-colors"><div _ngcontent-ng-c622185697="" class="flex items-center gap-5"><div _ngcontent-ng-c622185697="" class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined">person</span></div><div _ngcontent-ng-c622185697=""><p _ngcontent-ng-c622185697="" class="text-base font-black text-on-surface uppercase leading-tight">Ana Martínez</p><p _ngcontent-ng-c622185697="" class="text-xs text-secondary font-medium mt-0.5">55 4567 8901</p></div></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-8"><div _ngcontent-ng-c622185697="" class="text-right hidden sm:block"><p _ngcontent-ng-c622185697="" class="text-[9px] font-bold text-secondary uppercase tracking-[0.2em] mb-1">Actividad Actual</p><p _ngcontent-ng-c622185697="" class="text-xs font-bold text-on-surface uppercase">Módulo 3: Cierre</p></div><div _ngcontent-ng-c622185697="" class="flex items-center gap-3"><div _ngcontent-ng-c622185697="" class="flex items-center gap-1.5 bg-red-50 px-4 py-2 rounded-xl border border-primary/10"><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-secondary uppercase tracking-widest mr-1">Score:</span><span _ngcontent-ng-c622185697="" class="text-xl font-black text-primary">95</span><span _ngcontent-ng-c622185697="" class="text-[10px] font-bold text-primary/60 uppercase">pts</span></div><button _ngcontent-ng-c622185697="" title="Enviar mensaje" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-secondary hover:bg-secondary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">chat</span></button><button _ngcontent-ng-c622185697="" title="Remover de sesión" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-400 hover:bg-primary hover:text-white transition-all active:scale-90"><span _ngcontent-ng-c622185697="" class="material-symbols-outlined text-[20px]">person_remove</span></button></div></div></div><!--container--></div></div>
+    </div>
+  </div>
+</div>

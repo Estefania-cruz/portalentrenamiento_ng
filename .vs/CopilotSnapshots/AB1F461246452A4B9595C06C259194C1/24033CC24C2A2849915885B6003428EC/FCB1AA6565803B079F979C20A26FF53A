@@ -1,0 +1,174 @@
+﻿<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+  <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+    <div class="animate-fade-in w-full text-left">
+
+      <header class="mb-12">
+        <h1 class="text-4xl font-black text-on-surface tracking-tighter mb-2 uppercase">Capacitación Activa</h1>
+      </header>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-12">
+        <div class="bg-brand-red p-8 text-white">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+            <div class="flex-grow">
+              <div class="flex items-center flex-wrap gap-4">
+                <h3 class="text-xl md:text-2xl font-black uppercase tracking-tight">Capacitación ventas {{
+                  numeroCapacitacion }}</h3>
+
+                <div class="flex gap-2">
+                  <button
+                    class="px-3 py-1.5 bg-white text-brand-red rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-zinc-100 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    Terminar Sesión
+                  </button>
+
+                  <button
+                    class="px-3 py-1.5 bg-black/20 text-white border border-white/30 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-black/30 transition-all flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M18 8.5c1.5 1 1.5 5 0 6M3 14.5v-5a1 1 0 0 1 1-1h3l5-3.5v13L7 14.5H4a1 1 0 0 1-1-1z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M7 8.5v7M21 7c2.5 2 2.5 8 0 10" />
+                    </svg>
+                    Mensaje Global
+                  </button>
+                </div>
+
+              </div>
+              <div class="flex items-center gap-2 mt-2 text-white/80">
+                <svg class="w-8 h-8" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M8.5 19v-1.5a4 4 0 0 1 8 0V19" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="5.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M2 19v-1a3.5 3.5 0 0 1 5.5-2.872" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="19.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M23 19v-1a3.5 3.5 0 0 0-5.5-2.872" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="text-sm font-bold"><strong>{{ numEjecutivos }}</strong> Ejecutivos participando</span>
+              </div>
+            </div>
+
+            <div class="bg-white/20 px-3 py-2 rounded-xl border border-white/30 flex items-center gap-2 shrink-0">
+
+              <svg class="w-5 h-5" viewBox="0 0 17 16" fill="none" stroke="currentColor"
+                xmlns="http://www.w3.org/2000/svg" transform="matrix(-1, 0, 0, 1, 0, 0)rotate(0)">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M10.5 9C12.9853 9 15 6.98528 15 4.5C15 2.01472 12.9853 0 10.5 0C8.01475 0 6.00003 2.01472 6.00003 4.5C6.00003 5.38054 6.25294 6.20201 6.69008 6.89574L0.585815 13L3.58292 15.9971L4.99714 14.5829L3.41424 13L5.00003 11.4142L6.58292 12.9971L7.99714 11.5829L6.41424 10L8.10429 8.30995C8.79801 8.74709 9.61949 9 10.5 9ZM10.5 7C11.8807 7 13 5.88071 13 4.5C13 3.11929 11.8807 2 10.5 2C9.11932 2 8.00003 3.11929 8.00003 4.5C8.00003 5.88071 9.11932 7 10.5 7Z"
+                  fill="currentColor"></path>
+              </svg>
+              <span class="font-bold tracking-widest uppercase text-sm whitespace-nowrap">{{ llaveCapacitacion }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="divide-y divide-gray-100">
+          <div *ngIf="filteredEjecutivos.length == 0"
+            class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-50 transition-colors">
+
+
+            <table class="w-full text-left">
+              <tbody>
+                <tr>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-5">
+                      <div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-primary">
+                        <svg class="w-8 h-8" viewBox="0 0 25 25" stroke="#be0f34" fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="12.5" cy="8.5" r="2.5" stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                          <path d="M8.5 19v-1.5a4 4 0 0 1 8 0V19" stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        </svg>
+                      </div>
+
+                      <div>
+                        <p class="text-base font-black text-on-surface uppercase leading-tight">Juan Pérez</p>
+                        <p class="text-xs text-secondary font-medium mt-0.5">55 1234 5678</p>
+                      </div>
+                    </div>
+                  </td>
+
+                  <div class="flex items-center gap-8">
+                    <td>
+                      <div class="text-right hidden sm:block">
+                        <p class="text-[9px] font-bold text-secondary uppercase tracking-[0.2em] mb-1">Actividad Actual
+                        </p>
+                        <p class="text-xs font-bold text-on-surface uppercase">Módulo 1: Introducción</p>
+                      </div>
+
+
+                    </td>
+
+                    <td>
+                      <div class="flex items-center gap-3">
+
+                        <div class="flex items-center gap-1.5 bg-red-50 px-4 py-2 rounded-xl border border-primary/10">
+                          <span
+                            class="text-[10px] font-bold text-secondary uppercase tracking-widest mr-1">Score:</span>
+                          <span class="text-xl font-black text-primary">85</span>
+                          <span class="text-[10px] font-bold text-primary/60 uppercase">pts</span>
+                        </div>
+
+                        <button title="Enviar mensaje"
+                          class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-secondary hover:bg-secondary hover:text-white transition-all active:scale-90">
+                          <svg class="w-7 h-7" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"
+                            stroke="currentColor">
+                            <path fill="#6d6e65"
+                              d="M160 826.88 273.536 736H800a64 64 0 0 0 64-64V256a64 64 0 0 0-64-64H224a64 64 0 0 0-64 64v570.88zM296 800 147.968 918.4A32 32 0 0 1 96 893.44V256a128 128 0 0 1 128-128h576a128 128 0 0 1 128 128v416a128 128 0 0 1-128 128H296z">
+                            </path>
+                            <path fill="#6d6e65"
+                              d="M352 512h320q32 0 32 32t-32 32H352q-32 0-32-32t32-32zm0-192h320q32 0 32 32t-32 32H352q-32 0-32-32t32-32z">
+                            </path>
+                          </svg>
+                        </button>
+
+                        <button title="Remover de sesión"
+                          class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-100 text-zinc-400 hover:bg-primary hover:text-white transition-all active:scale-90">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" class="w-8 h-8">
+                            <circle cx="32" cy="32" r="32" fill="#F4F5F7" />
+                            <g fill="none" stroke="#7A7D81" stroke-width="3.5" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <circle cx="26" cy="24" r="6" />
+                              <path d="M14 46v-3a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8v3z" />
+                              <line x1="42" y1="28" x2="52" y2="28" />
+                            </g>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+
+                  </div>
+
+                </tr>
+              </tbody>
+            </table>
+
+
+
+          </div>
+
+          <div *ngIf="filteredEjecutivos.length === 0"
+            class="flex flex-col justify-center items-center w-full py-12 mb-4 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
+
+            <svg class="w-10 h-10 text-gray-400 mb-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+
+            <h3 class="text-sm font-semibold text-gray-700">Ningun ejecutivo se ha unido a la capacitación</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

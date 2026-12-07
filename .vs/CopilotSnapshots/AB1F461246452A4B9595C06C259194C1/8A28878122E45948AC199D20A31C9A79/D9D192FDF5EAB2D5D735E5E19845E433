@@ -1,0 +1,11 @@
+﻿import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-home-ejecutivos',
+  imports: [],
+  templateUrl: './home-ejecutivos.component.html',
+  styleUrl: './home-ejecutivos.component.scss'
+})
+export class HomeEjecutivosComponent {
+
+}

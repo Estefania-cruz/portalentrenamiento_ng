@@ -1,0 +1,8 @@
+{
+  "/efectivaleria-entrenador": {
+    "target": "http://10.30.199.141:8080",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

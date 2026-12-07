@@ -1,0 +1,16 @@
+/* Estilos globales para la exportación limpia a PDF */
+.impresion-pdf-modo {
+  background-color: #ffffff !important;
+  width: 100% !important;
+  max-width: 210mm !important;
+  margin: 0 auto !important;
+  padding: 10px !important;
+}
+
+/* Evita que las tarjetas y contenedores se corten a la mitad entre páginas */
+.impresion-pdf-modo .bg-white, 
+.impresion-pdf-modo div, 
+.impresion-pdf-modo section {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}

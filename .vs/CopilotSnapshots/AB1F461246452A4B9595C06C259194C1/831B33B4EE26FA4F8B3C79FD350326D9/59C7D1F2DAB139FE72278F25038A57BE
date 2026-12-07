@@ -1,0 +1,16 @@
+﻿import { Component } from '@angular/core';
+import { NgClass } from '@angular/common';
+
+@Component({
+  selector: 'app-home-ejecutivos',
+  imports: [NgClass],
+  templateUrl: './home-ejecutivos.component.html',
+  styleUrl: './home-ejecutivos.component.scss'
+})
+export class HomeEjecutivosComponent {
+  activeItem: string = 'panel';
+
+  setActive(item: string): void {
+    this.activeItem = item;
+  }
+}

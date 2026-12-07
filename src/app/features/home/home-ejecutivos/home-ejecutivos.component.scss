@@ -1,0 +1,86 @@
+/* ==========================================================
+   CONFIGURACIÓN LIMPIA PARA EXPORTACIÓN A PDF
+   ================================================---------- */
+.impresion-pdf-modo {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  position: static !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  background-color: #ffffff !important;
+
+  /* Ocultar botones e interactivos que no van en el reporte oficial */
+  button, .btn, .acciones-modal {
+    display: none !important;
+  }
+
+  /* Quitar sombras para evitar ruido visual en el PDF */
+  .shadow-sm, .shadow-md, .shadow-xl, .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  /* Asegurar que las tarjetas de cada módulo/intento fluyan limpiamente y no se partan */
+  .modulo-card, 
+  .card, 
+  div[class*="modulo"] {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 25px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Asegurar visibilidad total de los contenedores de texto largo */
+  .transcripcion-container {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* Estilos personalizados para alinear SweetAlert2 con Tailwind */
+.swal2-custom-popup {
+  border-radius: 32px !important;
+  font-family: inherit !important;
+  padding: 2rem !important;
+}
+
+.swal2-confirm-btn {
+  background-color: #be0f34 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 14px 24px !important;
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 10px 15px -3px rgba(190, 15, 52, 0.2) !important;
+  cursor: pointer !important;
+  margin: 5px !important;
+  transition: background-color 0.2s !important;
+
+  &:hover {
+    background-color: #a70d2d !important;
+  }
+}
+
+.swal2-cancel-btn {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 14px 24px !important;
+  border-radius: 16px !important;
+  border: none !important;
+  cursor: pointer !important;
+  margin: 5px !important;
+  transition: background-color 0.2s !important;
+
+  &:hover {
+    background-color: #e5e7eb !important;
+  }
+}

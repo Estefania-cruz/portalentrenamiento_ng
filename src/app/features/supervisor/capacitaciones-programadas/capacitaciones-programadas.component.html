@@ -1,0 +1,330 @@
+<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+    <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+        <div class="animate-fade-in w-full text-left">
+
+            <header class="mb-12">
+                <h1 class="text-4xl font-bold-efv text-[#656861] text-on-surface tracking-tighter mb-2 uppercase">
+                    Capacitaciones Programadas</h1>
+                <p class="text-secondary font-medium italic opacity-70">Listado de futuras
+                    sesiones de entrenamiento para el equipo de ventas.</p>
+            </header>
+
+          @for (capacitacion of capacitacionesProgramadas; track capacitacion.trainingId) {
+<div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100/80 p-6 mb-4">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        
+        <!-- Información principal -->
+        <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-brand-red flex-shrink-0 mt-0.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="17" rx="2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path stroke-width="1.8" stroke-linecap="round" d="M3 9h18"/>
+                    <path stroke-width="1.8" stroke-linecap="round" d="M8 2v3M16 2v3"/>
+                </svg>
+            </div>
+            
+            <div class="space-y-2">
+                <h3 class="text-lg font-black text-red-800 uppercase tracking-tight">
+                    {{ capacitacion.name }}
+                </h3>
+                
+                <!-- Detalles organizados en tarjetas independientes -->
+                <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600">
+                    
+                    <!-- Fecha Inicio -->
+                    <div class="flex items-center gap-2 bg-gray-50/80 px-3 py-1.5 rounded-xl border border-gray-100">
+                        <svg class="w-4 h-4 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span><strong class="text-gray-700">Inicio:</strong> {{ capacitacion.startDate | date: 'dd MMM yyyy, hh:mm a' }}</span>
+                    </div>
+
+                    <!-- Fecha Fin -->
+                    <div class="flex items-center gap-2 bg-gray-50/80 px-3 py-1.5 rounded-xl border border-gray-100">
+                        <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span><strong class="text-gray-700">Fin:</strong> {{ capacitacion.endDate | date: 'dd MMM yyyy, hh:mm a' }}</span>
+                    </div>
+
+                    <!-- Módulos -->
+                    <div class="flex items-center gap-2 bg-gray-50/80 px-3 py-1.5 rounded-xl border border-gray-100">
+                        <svg class="w-4 h-4 text-brand-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/>
+                        </svg>
+                        <span><strong class="text-gray-700">Módulos:</strong> {{ capacitacion.moduleCount }}</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción unificados con iconos -->
+        <div class="flex items-center gap-2 w-full md:w-auto justify-end border-t md:border-t-0 pt-3 md:pt-0 border-gray-100">
+            <button (click)="verDetalleCapacitacion(capacitacion.trainingId)" title="Ver detalle" class="p-2.5 text-gray-400 hover:text-brand-red hover:bg-gray-50 rounded-xl transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+            </button>
+            <button (click)="abrirModalEdicion(capacitacion)" title="Editar capacitación" class="p-2.5 text-gray-400 hover:text-brand-red hover:bg-gray-50 rounded-xl transition-all">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+    </svg>
+</button>
+            <button (click)="eliminarCapacitacion(capacitacion.trainingId, capacitacion.name)" title="Eliminar capacitación" class="p-2.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+</div>
+}
+            @empty {
+            <div
+                class="flex flex-col justify-center items-center w-full py-12 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
+                <svg class="w-10 h-10 text-gray-400 mb-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <h3 class="text-sm font-semibold text-gray-700">No cuenta con capacitaciones programadas</h3>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (isModalOpen) {
+<div
+  class="fixed font-bold-efv text-[#656861] inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+
+  <div class="relative bg-white rounded-[24px] shadow-2xl w-full max-w-md flex flex-col max-h-[90vh] overflow-hidden">
+    <button type="button" (click)="cerrarModal()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-brand-red hover:bg-gray-100 rounded-full p-2 transition-colors duration-200 focus:outline-none"
+      aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="p-6 pb-4 text-center">
+      <h2 class="text-2xl font-black text-red-800 uppercase tracking-tight">Editar Entrenamiento</h2>
+      <p class="text-sm mt-1">Define los detalles del entrenamiento.</p>
+    </div>
+
+    <form [formGroup]="formularioCapacitacion" (ngSubmit)="updateCapacitacion()"
+      class="flex flex-col flex-1 overflow-hidden">
+      <div class="flex-1 overflow-y-auto px-6 py-2 space-y-5 custom-scrollbar">
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Nombre del
+            entrenamiento</label>
+          <input type="text" placeholder="Ej: Ventas Especializadas 02" formControlName="nombreEntrenamiento"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition-all placeholder-gray-400 font-medium">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">
+            Fecha Programada
+          </label>
+
+          <input type="date"
+                 formControlName="fechaProgramada"
+                 [min]="minDate"
+                 [max]="maxDate"
+                 class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition-all font-medium
+                        invalid:border-red-500 focus:invalid:border-red-500">
+
+          @if (formularioCapacitacion.get('fechaProgramada')?.errors?.['finDeSemana'] && formularioCapacitacion.get('fechaProgramada')?.touched) {
+          <p class="text-[10px] text-red-500 mt-1 font-medium">
+            Por favor selecciona un día hábil (Lunes a Viernes).
+          </p>
+          }
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Hora (6:00 AM - 7:00
+            PM)</label>
+          <input type="time" min="06:00" max="19:00" formControlName="hora"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition-all font-medium 
+                        invalid:border-red-500 invalid:text-red-600 focus:invalid:border-red-500 focus:invalid:ring-red-500">
+
+          <p class="hidden peer-invalid:block text-[10px] text-red-500 mt-1 font-medium">
+            Por favor selecciona un horario entre 06:00 AM y 07:00 PM.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Duración de la
+            capacitación</label>
+          <div class="relative">
+            <select formControlName="duracion"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition-all font-medium appearance-none bg-white cursor-pointer">
+              <option value="" disabled selected>Selecciona la duración</option>
+              <option value="30">30 MIN</option>
+              <option value="60">1 HR</option>
+              <option value="90">1 HR 30 MIN</option>
+              <option value="120">2 HR</option>
+              <option value="150">2 HR 30 MIN</option>
+              <option value="180">3 HR</option>
+            </select>
+
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Módulos a
+            incluir</label>
+          <div class="space-y-2">
+
+            @for (modulo of modulosDesdeGet; track modulo.id_modulo || modulo.idModulo) {
+  <label class="flex items-center justify-between p-3.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-colors">
+
+    <div class="flex items-center gap-3">
+      <input type="checkbox"
+             [value]="modulo.id_modulo || modulo.idModulo"
+             [checked]="isModuloSeleccionado(modulo.id_modulo || modulo.idModulo)"
+             (change)="onModuloChange($event, modulo.id_modulo || modulo.idModulo)"
+             class="w-5 h-5 rounded border-gray-300 accent-[#be0f34] focus:ring-[#be0f34] focus:ring-offset-0 cursor-pointer">
+
+      <span class="text-xs font-bold text-gray-700 uppercase tracking-wide">
+        {{ modulo.nombre_modulo || modulo.nombreModulo }}
+      </span>
+    </div>
+
+    <span class="text-[10px] font-bold px-2.5 py-1 rounded-md bg-gray-100 text-[#be0f34] uppercase tracking-wider">
+      {{ modulo.nombre_dificultad || modulo.nombreDificultad }}
+    </span>
+
+  </label>
+}
+
+            @if (modulosDesdeGet.length === 0) {
+            <div class="text-center py-4 text-gray-400 text-xs">Cargando módulos...</div>
+            }
+
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Descripción</label>
+          <textarea maxlength="100" rows="3" placeholder="Resumen del entrenamiento..." formControlName="descripcion"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none transition-all resize-none font-medium"></textarea>
+        </div>
+
+      </div>
+
+      <div class="p-6 pt-4 border-t border-gray-100 flex flex-col gap-3 mt-2 bg-white">
+        <button type="submit" [disabled]="formularioCapacitacion.invalid"
+          class="w-full py-3.5 text-brand-red rounded-xl text-[14px] border border-brand-red uppercase font-bold hover:bg-brand-red hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          Confirmar Creación
+        </button>
+
+        <button type="button" (click)="cerrarModal()"
+          class="w-full text-gray-500 font-bold text-xs py-2 hover:text-brand-red uppercase tracking-wider transition-colors hover:underline underline-offset-4 decoration-2">
+          Cancelar
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>
+}
+
+
+<!-- Modal de Detalle (Más vertical / Estrecha) -->
+@if (isDetalleModalOpen) {
+<div class="fixed font-bold-efv text-[#656861] inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+  <div class="relative bg-white rounded-[24px] shadow-2xl w-full max-w-md flex flex-col max-h-[90vh] overflow-hidden">
+    
+    <!-- Botón de cerrar -->
+    <button type="button" (click)="cerrarModalDetalle()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-[#be0f34] hover:bg-gray-100 rounded-full p-2.5 transition-colors duration-200 focus:outline-none"
+      aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Cabecera con Icono -->
+    <div class="p-6 pb-4 text-center border-b border-gray-100">
+      
+      <h2 class="text-xl font-black text-red-800 uppercase tracking-tight">Detalle del Entrenamiento</h2>
+      <p class="text-xs text-gray-400 font-medium mt-0.5">Información general de la sesión</p>
+    </div>
+
+    <!-- Contenido en Tarjetas -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4 custom-scrollbar">
+      @if (detalleCapacitacionSeleccionada) {
+        
+        <!-- Nombre -->
+        <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-100">
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Nombre del Entrenamiento</span>
+          <p class="text-gray-800 font-bold text-sm uppercase">{{ detalleCapacitacionSeleccionada.name }}</p>
+        </div>
+
+        <!-- Descripción -->
+        <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-100">
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Descripción</span>
+          <p class="text-gray-700 font-medium text-xs leading-relaxed">{{ detalleCapacitacionSeleccionada.description || 'Sin descripción' }}</p>
+        </div>
+
+        <!-- Fechas -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-gray-50/80 p-3.5 rounded-xl border border-gray-100">
+            <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Fecha Inicio</span>
+            <p class="text-gray-700 font-semibold text-xs">{{ detalleCapacitacionSeleccionada.startDate | date: 'dd MMM yyyy, hh:mm a' }}</p>
+          </div>
+          <div class="bg-gray-50/80 p-3.5 rounded-xl border border-gray-100">
+            <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Fecha Fin</span>
+            <p class="text-gray-700 font-semibold text-xs">{{ detalleCapacitacionSeleccionada.endDate | date: 'dd MMM yyyy, hh:mm a' }}</p>
+          </div>
+        </div>
+
+        <!-- Estado y Clave -->
+        <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Estado</span>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-red-50 text-[#be0f34] font-bold text-[10px] uppercase tracking-wider">
+              {{ detalleCapacitacionSeleccionada.status }}
+            </span>
+          </div>
+          <div class="text-right">
+            <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Clave de Acceso</span>
+            <span class="font-mono font-bold text-xs text-gray-700 bg-white px-2 py-1 rounded border border-gray-200">
+              {{ detalleCapacitacionSeleccionada.enrollmentKey }}
+            </span>
+          </div>
+        </div>
+
+      } @else {
+        <div class="text-center py-10 text-gray-400 text-xs font-medium">Cargando información...</div>
+      }
+    </div>
+
+    <!-- Pie de página con estilo unificado -->
+    <div class="p-6 pt-3 border-t border-gray-100 bg-white">
+      <button type="button" (click)="cerrarModalDetalle()"
+        class="w-full py-3.5 text-[#be0f34] bg-red-50/50 rounded-xl text-xs border border-[#be0f34]/30 uppercase tracking-widest font-bold hover:bg-[#be0f34] hover:text-white transition-all">
+        Cerrar Detalle
+      </button>
+    </div>
+
+  </div>
+</div>
+}

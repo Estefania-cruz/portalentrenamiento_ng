@@ -1,0 +1,385 @@
+<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+  <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+    <div class="animate-fade-in w-full text-left">
+
+      <!-- ENCABEZADO DE SECCIÓN -->
+      <header class="mb-12 items-center">
+        <h1 class="text-4xl font-bold-efv text-[#656861] text-on-surface tracking-tighter mb-2 uppercase">
+          DESEMPEÑO DE EJECUTIVOS
+        </h1>
+        <p class="text-secondary font-medium italic opacity-70">
+          Listado detallado del rendimiento y fichas independientes por cada ejecutivo en sesión.
+        </p>
+      </header>
+
+      @if (cargando) {
+      <div class="flex justify-center items-center py-12">
+        <p class="text-gray-500 font-semibold">Cargando información de desempeño...</p>
+      </div>
+      } @else if (!capacitacionData || capacitacionData.ejecutivos.length === 0) {
+      <div class="bg-white rounded-[24px] p-8 text-center border border-gray-100 shadow-sm">
+        <p class="text-sm text-gray-500 font-medium">No hay capacitaciones activas o ejecutivos registrados en este
+          momento.</p>
+      </div>
+      } @else {
+
+      <!-- TARJETA PRINCIPAL DE LA CAPACITACIÓN -->
+      <div class="bg-white rounded-[24px] shadow-sm border border-gray-100 p-8 space-y-6 w-full">
+
+        <!-- Cabecera de la Capacitación -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-100">
+          <div>
+            <span class="text-xs font-bold text-[#be0f34] uppercase tracking-widest">Capacitación Activa</span>
+            <h2 class="text-2xl font-black text-red-800 uppercase tracking-tight mt-0.5">
+              {{ capacitacionData.nombreCapacitacion }}
+            </h2>
+          </div>
+          <div
+            class="flex items-center gap-2 text-sm font-bold text-gray-600 bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 w-fit">
+            <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+            </svg>
+            {{ capacitacionData.ejecutivos.length }} Ejecutivos participando
+          </div>
+        </div>
+
+        <!-- LISTADO DE USUARIOS SEPARADOS -->
+        <div class="space-y-4">
+          @for (ejecutivo of capacitacionData.ejecutivos; track ejecutivo.idEjecutivo) {
+          <div
+            class="bg-gray-50/70 border border-gray-200 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:border-[#be0f34]/40 transition-all">
+
+            <!-- Datos del Usuario -->
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-full bg-red-100 text-[#be0f34] flex items-center justify-center font-bold text-lg shrink-0">
+                {{ ejecutivo.nombre.charAt(0).toUpperCase() }}
+              </div>
+              <div>
+                <h4 class="text-base font-black text-gray-800 uppercase tracking-wide">{{ ejecutivo.nombre }}</h4>
+                <p class="text-sm text-gray-500 font-medium mt-0.5">Celular: {{ ejecutivo.celular || 'No registrado' }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Actividad Actual -->
+            <div class="flex flex-col">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Actividad Actual</span>
+              <span class="text-sm font-black text-gray-700 uppercase mt-0.5">{{ ejecutivo.actividadActual }}</span>
+            </div>
+
+            <!-- Score -->
+            <div class="flex flex-col md:items-center">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Mejor Score</span>
+              <span class="text-lg font-black text-gray-900 mt-0.5">{{ ejecutivo.score ?? 0 }} <span
+                  class="text-xs text-gray-500 font-bold">PTS</span></span>
+            </div>
+
+            <!-- Botón de Acción Individual -->
+            <div>
+              <button type="button" (click)="verDetalleEjecutivo(ejecutivo)"
+                class="flex items-center gap-2 px-6 py-3 bg-white border border-gray-200 hover:border-[#be0f34] text-gray-700 hover:text-[#be0f34] rounded-xl text-sm font-bold uppercase transition-all shadow-sm cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Ver Detalle
+              </button>
+            </div>
+
+          </div>
+          }
+        </div>
+
+      </div>
+      }
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE DETALLE Y REPORTE INDIVIDUAL (Estilo Tablero / Dashboard) -->
+@if (modalDetalleAbierta) {
+<div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto">
+  <div
+    class="bg-gray-50/90 rounded-[28px] shadow-2xl w-full max-w-6xl flex flex-col max-h-[92vh] overflow-hidden my-auto border border-gray-100">
+
+    <!-- Cabecera del Modal -->
+    <div class="px-8 py-5 border-b border-gray-200/70 flex items-center justify-between bg-white">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-red-100 text-[#be0f34] flex items-center justify-center font-black text-base">
+          {{ getInicialEjecutivo() }}
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-gray-800 uppercase leading-tight">{{ ejecutivoSeleccionado?.nombre }}</h3>
+          <p class="text-xs text-gray-500 font-medium">Ejecutivo comercial • Celular: {{ ejecutivoSeleccionado?.celular
+            }}</p>
+        </div>
+      </div>
+      <button type="button" (click)="cerrarModal()"
+        class="text-gray-400 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer text-lg font-bold">
+        ✕
+      </button>
+    </div>
+
+    <!-- Contenido del Modal -->
+    <div class="flex-1 overflow-y-auto p-8 space-y-6" id="reporte-pdf-content">
+
+      @if (cargandoDetalle) {
+      <div class="text-center py-16 text-gray-400 text-sm font-medium">Cargando tablero de desempeño...</div>
+      } @else if (panelDetalle) {
+
+      <!-- 1. BLOQUE SUPERIOR -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div
+          class="lg:col-span-2 bg-gradient-to-r from-red-50/60 to-white border border-red-100 rounded-2xl p-6 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold text-[#be0f34] tracking-widest uppercase block mb-1">Capacitación
+              Evaluada</span>
+            <h4 class="text-2xl font-black text-gray-900 uppercase tracking-tight">{{ panelDetalle.nombreCapacitacion }}
+            </h4>
+          </div>
+          <div class="text-right pl-6 border-l border-red-100">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Promedio Global</span>
+            <span class="text-3xl font-black text-[#be0f34]">{{ panelDetalle.promedioGlobal }} <span
+                class="text-sm font-bold text-gray-600">PTS</span></span>
+          </div>
+        </div>
+
+        <div class="bg-red-50/80 border border-red-100 rounded-2xl p-5 flex items-start gap-3 shadow-sm">
+          <div class="p-2 bg-red-100 text-[#be0f34] rounded-xl shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.23 19.52 10.58 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm1-9h-2v4h2V9zm0 6h-2v2h2v-2z" />
+            </svg>
+          </div>
+          <div>
+            <h5 class="text-xs font-black text-red-900 uppercase tracking-wide">¡Buen trabajo, {{ getNombreCorto() }}!
+            </h5>
+            <p class="text-xs text-gray-600 mt-1 leading-relaxed">Tu desempeño en este periodo muestra una tendencia
+              positiva. Sigue enfocándote en tus áreas de mejora para alcanzar tus próximos objetivos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MÉTRICAS CLAVE -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Tarjeta 1: Módulos realizados -->
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">Módulos realizados</span>
+            <span class="text-3xl font-black text-gray-800">{{ totalPracticasRealizadas }}</span>
+            <span class="text-[11px] font-medium text-gray-500 block mt-1">
+              en {{ totalModulosInvolucrados }} {{ totalModulosInvolucrados === 1 ? 'módulo' : 'módulos' }}
+            </span>
+          </div>
+          <div
+            class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Puntaje promedio -->
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">Puntaje promedio</span>
+            <span class="text-3xl font-black text-gray-800">{{ panelDetalle.promedioGlobal }}</span>
+            <span class="text-[11px] font-medium text-gray-500 block mt-1">de 100 puntos</span>
+          </div>
+          <div
+            class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold shrink-0">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Promedio General (Score acumulado) -->
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">Promedio General</span>
+<span class="text-3xl font-black" [ngClass]="{
+                'text-emerald-600': promedioGlobal >= 80,
+                'text-amber-500': promedioGlobal >= 60 && promedioGlobal < 80,
+                'text-rose-600': promedioGlobal < 60
+              }">
+              {{ promedioGlobal }}%
+            </span>
+            <span class="text-[11px] font-medium text-gray-500 block mt-1">
+              Score acumulado global
+            </span>
+          </div>
+          <div
+            class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- 3. GRÁFICA DE EVOLUCIÓN (CON FILTRO DE MÓDULO Y CÍRCULOS VERDES/ROJOS) -->
+      <!-- 3. GRÁFICA DE EVOLUCIÓN (CON FILTRO DE MÓDULO Y CÍRCULOS VERDES/ROJOS) -->
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="text-sm font-black text-gray-800 uppercase tracking-wider">Evolución de Score por Módulo</h4>
+            <p class="text-xs text-gray-500 font-medium mt-0.5">Rendimiento obtenido (Punto verde = Destacado ≥80 PTS | Punto rojo = <80 PTS)</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Selector de Módulo corregido con módulos únicos -->
+            <select [value]="moduloSeleccionadoId" (change)="moduloSeleccionadoId = $any($event.target).value"
+              class="text-xs font-bold bg-gray-50 text-gray-700 border border-gray-200 px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#be0f34]/20 focus:border-[#be0f34]">
+              <option value="GENERAL">General (Todos)</option>
+              @for (mod of modulosUnicos; track mod.idModulo) {
+              <option [value]="mod.idModulo">{{ mod.nombreModulo }}</option>
+              }
+            </select>
+
+            <span class="text-xs font-bold bg-gray-100 text-gray-600 px-3 py-2 rounded-xl whitespace-nowrap">Escala: 0 -
+              100 PTS</span>
+          </div>
+        </div>
+
+        <div class="relative pt-6 pb-2 px-2">
+          <div class="absolute inset-x-0 top-6 bottom-8 flex flex-col justify-between pointer-events-none opacity-20">
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+            <div class="border-b border-dashed border-gray-400 w-full"></div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="flex flex-col justify-between h-56 text-[11px] font-bold text-gray-400 text-right pr-2 select-none shrink-0">
+              <span>100</span>
+              <span>80</span>
+              <span>60</span>
+              <span>40</span>
+              <span>20</span>
+              <span>0</span>
+            </div>
+
+            <div
+              class="flex-1 relative h-56 border-l-2 border-b-2 border-gray-300 flex items-end justify-around px-6 pb-2">
+
+              <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible px-6">
+                <polyline fill="none" stroke="#be0f34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  [attr.points]="getPuntosPolyline()" />
+              </svg>
+
+              @for (modulo of modulosFiltrados; track modulo.idModulo + '-' + $index; let i = $index) {
+              <div class="flex flex-col items-center relative group h-full justify-end z-10">
+
+                <div
+                  class="absolute -top-9 opacity-0 group-hover:opacity-100 transition-opacity bg-gray-900 text-white text-[10px] font-bold py-1 px-2.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                  {{ modulo.nombreModulo }} - Intento {{ i + 1 }}: {{ modulo.mejorScore ?? 0 }} PTS
+                </div>
+
+                <div
+                  class="w-4 h-4 border-2 border-white rounded-full shadow-md group-hover:scale-125 transition-transform cursor-pointer relative"
+                  [class.bg-emerald-500]="(modulo.mejorScore ?? 0) >= 80"
+                  [class.bg-[#be0f34]]="(modulo.mejorScore ?? 0) < 80"
+                  [style.bottom.%]="((modulo.mejorScore ?? 0) / 100) * 100">
+                </div>
+
+                <span
+                  class="absolute -bottom-7 text-[10px] font-black text-gray-700 uppercase tracking-wider truncate max-w-[70px]">
+                  {{ moduloSeleccionadoId === 'GENERAL' ? modulo.nombreModulo : ('Intento ' + (i + 1)) }}
+                </span>
+              </div>
+              }
+
+            </div>
+          </div>
+
+          <div class="mt-12 pt-6 border-t border-gray-100 space-y-3">
+            <span class="text-xs font-black uppercase tracking-wider text-gray-400 block mb-2">
+              Desglose por Intento ({{ moduloSeleccionadoId === 'GENERAL' ? 'General' : 'Módulo Seleccionado' }})
+            </span>
+
+            <!-- 4 por fila cuando se filtra por un módulo; 3 por fila en General -->
+            <div class="grid gap-2.5"
+              [ngClass]="moduloSeleccionadoId === 'GENERAL' ? 'grid-cols-1 md:grid-cols-3 gap-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'">
+              @for (modulo of modulosFiltrados; track modulo.idModulo + '-' + $index; let i = $index) {
+
+              @if (moduloSeleccionadoId === 'GENERAL') {
+              <div
+                class="flex items-center justify-between p-3 bg-gray-50/80 rounded-2xl border border-gray-100 hover:bg-gray-100/60 transition-colors">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0"
+                    [class.bg-emerald-500]="(modulo.mejorScore ?? 0) >= 80"
+                    [class.bg-[#be0f34]]="(modulo.mejorScore ?? 0) < 80"></span>
+                  <div>
+                    <span class="text-[11px] font-black text-gray-800 uppercase block truncate max-w-[130px]">{{
+                      modulo.nombreModulo }}</span>
+                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Intento {{ i + 1 }}</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <span
+                    class="text-[11px] font-black text-gray-900 bg-white px-2 py-1 rounded-xl border border-gray-200 shadow-2xs">
+                    {{ modulo.mejorScore ?? 0 }} PTS
+                  </span>
+                </div>
+              </div>
+              } @else {
+              <!-- Ficha compacta: 4 por fila, solo Intento y Score -->
+              <div
+                class="flex items-center justify-between gap-2 px-3 py-2 bg-gray-50/80 rounded-xl border border-gray-100 hover:bg-gray-100/60 transition-colors">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full shrink-0"
+                    [class.bg-emerald-500]="(modulo.mejorScore ?? 0) >= 80"
+                    [class.bg-[#be0f34]]="(modulo.mejorScore ?? 0) < 80"></span>
+                  <span class="text-[11px] font-black text-gray-800 uppercase truncate">
+                    Intento {{ i + 1 }}
+                  </span>
+                </div>
+                <span
+                  class="text-[10px] font-black text-gray-900 bg-white px-2 py-0.5 rounded-lg border border-gray-200 shadow-2xs shrink-0">
+                  {{ modulo.mejorScore ?? 0 }} PTS
+                </span>
+              </div>
+              }
+
+              }
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      }
+
+    </div>
+
+    <!-- Pie del Modal -->
+    <div class="px-8 py-4 border-t border-gray-200/70 bg-white flex items-center justify-end gap-3">
+      <button type="button" (click)="descargarPDF()"
+        class="px-6 py-2.5 bg-[#be0f34] text-white rounded-xl text-xs font-bold uppercase hover:bg-red-700 transition-colors shadow-sm cursor-pointer">
+        Descargar Información (PDF)
+      </button>
+      <button type="button" (click)="cerrarModal()"
+        class="px-6 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-xs font-bold uppercase hover:bg-gray-200 transition-colors cursor-pointer">
+        Cerrar
+      </button>
+    </div>
+
+  </div>
+</div>
+}

@@ -1,0 +1,534 @@
+<nav class="w-full sticky top-0 bg-white shadow-sm border-b border-gray-100 z-50 h-20">
+  <div class="flex items-center justify-between w-full h-full px-4 md:px-6 gap-4">
+
+    <!-- 1. Izquierda: Logotipo de Efectivale y Portal -->
+    <div class="flex items-center gap-3 shrink-0">
+      <img src="assets/images/efv-1.png" alt="Efectivale Logo" class="w-auto h-6 md:h-7 object-contain">
+      <div class="hidden sm:block h-6 w-[1px] bg-gray-200"></div>
+      <span class="hidden sm:block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider">Portal de
+        entrenamiento</span>
+    </div>
+
+    <!-- 2. Centro: Botón Nuevo y Opciones de Menú (Responsivas y visibles) -->
+    <div class="flex items-center gap-1.5 md:gap-3 overflow-x-auto no-scrollbar py-1">
+      @for (item of menuItems; track item.label) {
+      @if (item.danger) {
+      <!-- Botón Destacado: + Nuevo Entrenamiento -->
+      <button (click)="item.action()"
+        class="flex items-center gap-1 px-3 py-1.5 md:px-3.5 md:py-2 bg-[#be0f34] text-white rounded-xl hover:bg-red-700 transition-colors font-black text-[10px] md:text-xs uppercase shadow-sm shrink-0 cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span class="hidden lg:inline">Nuevo</span> Entrenamiento
+      </button>
+      } @else if (item.label !== 'Cerrar sesión') {
+      <!-- Opciones de Navegación del Menú -->
+      <button (click)="item.action()"
+        class="px-2.5 py-1.5 md:px-3 md:py-2 text-[11px] md:text-xs font-bold text-gray-600 hover:text-[#be0f34] hover:bg-red-50/50 rounded-xl transition-all uppercase tracking-wider shrink-0 cursor-pointer">
+        {{ item.label }}
+      </button>
+      }
+      }
+    </div>
+
+    <!-- 3. Derecha: Notificaciones y Datos de Usuario -->
+    <div class="flex items-center gap-2 md:gap-4 shrink-0">
+
+     <!-- Botón de Notificaciones -->
+<div class="relative inline-block text-left" id="menu-notificaciones">
+  <button id="notificacion" (click)="toggleNotificaciones()"
+    class="relative p-2.5 text-gray-600 hover:text-gray-900 transition-colors rounded-full hover:bg-gray-100 cursor-pointer focus:outline-none">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+    </svg>
+    <!-- Puntito rojo dinámico -->
+    @if (capacitacionesRecientes.length > 0) {
+      <span class="absolute top-1.5 right-1.5 w-3 h-3 bg-[#be0f34] rounded-full ring-2 ring-white"></span>
+    }
+  </button>
+
+  <!-- MENÚ DESPLEGABLE CON CONTORNO MÁS FUERTE Y TOQUES ROJOS -->
+  @if (mostrarNotificaciones) {
+    <div class="absolute right-0 mt-2 w-96 bg-white rounded-xl shadow-2xl border-2 border-gray-400 py-2 z-50 animate-fade-in text-left">
+      
+      <!-- Flechita superior derecha con contorno fuerte apuntando directo a la campanita -->
+      <div class="absolute -top-2 right-4 w-3 h-3 bg-white border-t-2 border-l-2 border-gray-400 rotate-45"></div>
+
+      <!-- Encabezado del Panel con acento rojo -->
+      <div class="px-4 py-2.5 border-b border-gray-300 flex items-center justify-between bg-red-50/40">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black text-gray-900 uppercase tracking-wide">RECIENTEMENTE </span>
+          <span class="text-[10px] bg-[#be0f34] text-white font-black px-2 py-0.5 rounded-full shadow-sm">
+            {{ capacitacionesRecientes.length }}
+          </span>
+        </div>
+        <span class="text-[10px] font-black text-[#be0f34] bg-red-100/80 border border-red-200 px-2 py-0.5 rounded uppercase tracking-wider">
+          Últimos 5 días
+        </span>
+      </div>
+
+      <!-- Lista de Notificaciones -->
+      <div class="max-h-80 overflow-y-auto divide-y divide-gray-300 custom-scrollbar">
+        @for (cap of capacitacionesRecientes; track cap.trainingId || cap.id) {
+          <div class="p-3.5 hover:bg-gray-50 transition-colors flex items-start gap-3.5 group">
+            <!-- Icono de birrete con marco rojo institucional -->
+            <div class="w-9 h-9 rounded-xl bg-red-50 text-[#be0f34] border border-red-200 flex items-center justify-center shrink-0 text-base shadow-sm group-hover:scale-105 transition-transform">
+              🎓
+            </div>
+            
+            <!-- Detalles de la capacitación -->
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-black text-gray-900 truncate group-hover:text-[#be0f34] transition-colors">
+                {{ cap.name || cap.nombre }}
+              </p>
+              <p class="text-[11px] font-medium text-gray-600 truncate mt-0.5">
+                {{ cap.description || cap.descripcion || 'Sin descripción disponible.' }}
+              </p>
+              <p class="text-[11px] font-medium text-gray-600 truncate mt-0.5">
+                📅 {{ (cap.startDate || cap.fechaCreacion) | date:'dd MMM yyyy, hh:mm a' }}
+              </p>
+              
+            </div>
+          </div>
+        }
+
+        <!-- Si está vacío -->
+        @if (capacitacionesRecientes.length === 0) {
+          <div class="py-8 text-center text-gray-500 text-xs font-semibold">
+            No hay capacitaciones nuevas en los últimos 5 días.
+          </div>
+        }
+      </div>
+
+      <!-- Pie del Panel con acento corporativo -->
+      <div class="pt-2 px-4 pb-1.5 border-t border-gray-300 bg-gray-100/75 text-center">
+        <button type="button" (click)="irACapacitacionesProgramadas()" 
+          class="text-xs font-black text-[#be0f34] hover:text-red-700 transition-colors py-1.5 cursor-pointer flex items-center justify-center gap-1.5 w-full uppercase tracking-wide">
+           Ir a Capacitaciones Programadas
+        </button>
+      </div>
+
+    </div>
+  }
+</div>
+      <!-- Separador vertical -->
+      <div class="h-7 w-[1px] bg-gray-200 hidden md:block"></div>
+
+      <!-- Nombre, Rol y Avatar -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden lg:flex text-right flex-col justify-center">
+          <span class="text-xs font-bold text-gray-900 uppercase leading-snug">
+            {{ nombreUsuario }}
+          </span>
+          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider leading-none mt-0.5">
+            {{ rolUsuario }}
+          </span>
+        </div>
+
+        <!-- Avatar con Iniciales -->
+        <div class="relative">
+          <div
+            class="w-9 h-9 md:w-11 md:h-11 bg-[#be0f34] text-white rounded-full flex items-center justify-center font-bold text-xs md:text-sm shadow-sm">
+            {{ nombreUsuario ? nombreUsuario.charAt(0).toUpperCase() : 'U' }}
+          </div>
+          <div class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></div>
+        </div>
+      </div>
+
+      <button (click)="logOut()" title="Cerrar sesión"
+        class="ml-1 inline-flex items-center gap-1.5 bg-gray-50 hover:bg-red-50 text-gray-600 hover:text-[#be0f34] border border-gray-200 hover:border-red-100 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+        <span class="hidden xl:inline">Salir</span>
+      </button>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- Modal de Nuevo Entrenamiento -->
+@if (isModalOpen) {
+<div
+  class="fixed font-bold-efv text-[#656861] inset-0 bg-black/40 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+
+  <div class="relative bg-white rounded-[24px] shadow-2xl w-full max-w-md flex flex-col max-h-[90vh] overflow-hidden">
+
+    <!-- Botón Cerrar -->
+    <button type="button" (click)="cerrarModal()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-[#be0f34] hover:bg-gray-100 rounded-full p-2 transition-colors duration-200 focus:outline-none z-20"
+      aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- ENCABEZADO COMÚN Y NAVEGACIÓN -->
+    <div class="p-6 pb-3 text-center border-b border-gray-100 relative bg-white shrink-0">
+      @if (pasoModal > 1 && pasoModal < 5) { <button type="button" (click)="pasoAnterior()"
+        class="absolute left-4 top-5 text-xs font-bold text-gray-400 hover:text-[#be0f34] flex items-center gap-1 cursor-pointer transition-colors">
+        ← Volver
+        </button>
+        }
+
+        <span class="text-[10px] font-bold text-[#be0f34] uppercase tracking-widest">
+          {{ pasoModal < 5 ? 'PASO ' + pasoModal + ' DE 4' : 'CONFIRMACIÓN' }} </span>
+
+            <h2 class="text-xl font-black text-red-800 uppercase tracking-tight mt-0.5">
+              @switch (pasoModal) {
+              @case (1) { Selecciona la Dificultad }
+              @case (2) { Detalles del Entrenamiento }
+              @case (3) { Fecha de Programación }
+              @case (4) { Módulos Asignables }
+              @case (5) { Confirmar Creación }
+              }
+            </h2>
+
+            @if (dificultadSeleccionada && pasoModal < 5) { <p class="text-[11px] text-gray-500 font-medium">
+              Nivel seleccionado: <strong class="text-[#be0f34] uppercase">{{
+                dificultadSeleccionada.nombre }}</strong>
+              </p>
+              }
+    </div>
+
+    <!-- CUERPO DEL MODAL (PASOS) -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar bg-gray-50/30">
+
+      <!-- ================= PASO 1: SELECCIÓN DE DIFICULTAD ================= -->
+      @if (pasoModal === 1) {
+      <p class="text-xs text-gray-500 text-center -mt-2 mb-2">
+        Elige el nivel para auto-configurar módulos o selecciona libremente.
+      </p>
+
+      <div class="space-y-3">
+        @for (dif of dificultades; track dif.id) {
+        <button type="button" (click)="seleccionarDificultad(dif)"
+          class="w-full flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl hover:border-[#be0f34] hover:bg-red-50/40 transition-all text-left group cursor-pointer shadow-sm">
+          <div>
+            <p class="text-sm font-black text-gray-800 group-hover:text-[#be0f34] uppercase">
+              {{ dif.nombre }}
+            </p>
+            <p class="text-[10px] text-gray-500 font-medium">
+              {{ dif.id === 0 ? 'Selección libre de módulos' : 'Recomendado: ' +
+              dif.duracionRecomendada + ' MIN' }}
+            </p>
+          </div>
+          <span
+            class="text-xs font-bold px-3 py-1 bg-gray-100 rounded-lg text-gray-600 group-hover:bg-[#be0f34] group-hover:text-white transition-colors">
+            {{ dif.id === 0 ? 'Libre' : 'Nivel ' + dif.nivel }}
+          </span>
+        </button>
+        }
+      </div>
+      }
+
+      <!-- ================= PASO 2: NOMBRE Y DESCRIPCIÓN ================= -->
+      @if (pasoModal === 2) {
+      <form [formGroup]="formularioCapacitacion" class="space-y-4">
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+            Nombre del entrenamiento
+          </label>
+          <input type="text" formControlName="nombreEntrenamiento" placeholder="Ej: Ventas Especializadas 02"
+            class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:ring-2 focus:ring-[#be0f34] focus:border-[#be0f34] outline-none font-medium shadow-sm transition-all">
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Descripción
+              (Opcional)</label>
+            <span class="text-[9px] text-gray-400 font-medium">
+              {{ formularioCapacitacion.get('descripcion')?.value?.length || 0
+              }}/500
+            </span>
+          </div>
+          <textarea formControlName="descripcion" rows="4" maxlength="500"
+            placeholder="Agrega una descripción del entrenamiento..."
+            class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:ring-2 focus:ring-[#be0f34] focus:border-[#be0f34] outline-none resize-none font-medium shadow-sm transition-all"></textarea>
+        </div>
+      </form>
+      }
+
+      <!-- ================= PASO 3: CALENDARIO Y HORARIOS ================= -->
+      @if (pasoModal === 3) {
+      <div class="space-y-4" [formGroup]="formularioCapacitacion">
+
+        <!-- CALENDARIO INTERACTIVO -->
+        <div class="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <button type="button" (click)="cambiarMes(-1)"
+              class="p-1 text-gray-500 hover:text-[#be0f34] font-bold text-sm">‹</button>
+            <span class="text-xs font-black text-gray-800 uppercase">{{
+              nombreMesActual }} {{ anioActual }}</span>
+            <button type="button" (click)="cambiarMes(1)"
+              class="p-1 text-gray-500 hover:text-[#be0f34] font-bold text-sm">›</button>
+          </div>
+
+          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-gray-400 mb-1">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center">
+            @for (dia of diasMes; track $index) {
+            @if (dia) {
+            <button type="button" [disabled]="dia.estatus === 'no_disponible'" (click)="seleccionarFechaCalendario(dia)"
+              [ngClass]="{
+                      'bg-[#be0f34] text-white font-black shadow-md': dia.fechaIso === fechaSeleccionadaIso,
+                      'bg-emerald-50 text-emerald-700 font-bold border border-emerald-200': dia.estatus === 'disponible' && dia.fechaIso !== fechaSeleccionadaIso,
+                      'bg-gray-100 text-gray-400 font-medium': dia.estatus === 'ocupado' && dia.fechaIso !== fechaSeleccionadaIso,
+                      'opacity-30 cursor-not-allowed bg-red-50 text-red-300': dia.estatus === 'no_disponible'
+                    }" class="py-2 text-xs rounded-xl transition-all relative cursor-pointer">
+              {{ dia.numero }}
+              <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full" [ngClass]="{
+                        'bg-emerald-500': dia.estatus === 'disponible',
+                        'bg-gray-400': dia.estatus === 'ocupado',
+                        'bg-red-400': dia.estatus === 'no_disponible'
+                      }"></span>
+            </button>
+            } @else {
+            <div></div>
+            }
+            }
+          </div>
+
+          <!-- Leyenda de Colores -->
+          <div
+            class="flex justify-between items-center text-[9px] font-bold text-gray-500 mt-3 pt-2 border-t border-gray-100">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Disponibles</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gray-400"></span> Ocupados</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-400"></span> No
+              disponibles</span>
+          </div>
+        </div>
+
+        <!-- SELECCIÓN DE HORARIOS DISPONIBLES -->
+        <div>
+          <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+            Horarios Disponibles
+          </label>
+          <div class="space-y-2 max-h-36 overflow-y-auto custom-scrollbar">
+            @for (horario of horariosDisponibles; track horario.horaInicio) {
+            <label
+              class="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-xl transition-all"
+              [ngClass]="{
+      'border-[#be0f34] bg-red-50/30 cursor-pointer': !horario.ocupado,
+      'opacity-40 bg-gray-100 cursor-not-allowed border-gray-200': horario.ocupado
+    }">
+              <div class="flex items-center gap-2">
+                <input type="radio" formControlName="hora" [value]="horario.horaInicio" [disabled]="horario.ocupado"
+                  class="accent-[#be0f34]">
+                <span class="text-xs font-bold"
+                  [ngClass]="horario.ocupado ? 'text-gray-400 line-through' : 'text-gray-800'">
+                  {{ horario.label }}
+                </span>
+              </div>
+              @if (horario.ocupado) {
+              <span class="text-[9px] font-bold px-2 py-0.5 bg-gray-200 text-gray-600 rounded uppercase">Ocupado</span>
+              }
+            </label>
+            }
+          </div>
+        </div>
+
+        <!-- DURACIÓN DE LA CAPACITACIÓN -->
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Duración
+              de la
+              capacitación</label>
+            <span class="text-[9px] text-[#be0f34] font-bold">
+              {{ dificultadSeleccionada?.id === 0 ? '★ Libre' :
+              '★ Sugerida por nivel' }}
+            </span>
+          </div>
+          <select formControlName="duracion"
+            class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:ring-2 focus:ring-[#be0f34] outline-none font-medium">
+            <option value="30">30 MIN (Sugerido Principiante)</option>
+            <option value="60">1 HR (Sugerido Fácil)</option>
+            <option value="90">1 HR 30 MIN (Sugerido Intermedio)</option>
+            <option value="120">2 HR (Sugerido Avanzado)</option>
+            <option value="180">3 HR (Sugerido Experto)</option>
+          </select>
+        </div>
+
+      </div>
+      }
+
+      <!-- ================= PASO 4: MÓDULOS ASIGNABLES ================= -->
+      @if (pasoModal === 4) {
+      <div class="space-y-3">
+        <p class="text-[11px] text-gray-500">
+          Selecciona los módulos que incluirás en la capacitación.
+        </p>
+
+        <!-- Buscador de Módulos -->
+        <input type="text" [(ngModel)]="filtroTextoModulo" placeholder="🔍 Buscar módulo..."
+          class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2 text-xs text-gray-800 outline-none focus:ring-2 focus:ring-[#be0f34]">
+
+        <!-- Filtros de Dificultad Dinámicos -->
+        <div class="flex gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
+          @for (filtro of dificultadesDinamicas; track filtro) {
+          <button type="button" (click)="filtroNivelModulo = filtro"
+            [ngClass]="filtroNivelModulo === filtro ? 'bg-[#be0f34] text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+            class="text-[10px] font-bold px-3 py-1.5 rounded-full uppercase transition-colors shrink-0 cursor-pointer">
+            {{ filtro }}
+          </button>
+          }
+        </div>
+
+        <!-- Listado de Módulos con Checkbox -->
+        <div class="space-y-2 max-h-52 overflow-y-auto custom-scrollbar p-1">
+          @if (modulosDesdeGet.length > 0) {
+          @for (modulo of modulosFiltrados; track modulo.id_modulo ||
+          modulo.idModulo || modulo.id || $index) {
+          <label
+            class="flex items-start justify-between p-3 border border-gray-200 rounded-2xl bg-white shadow-sm w-full gap-3 cursor-pointer hover:border-[#be0f34] transition-all"
+            [ngClass]="{'border-[#be0f34] bg-red-50/20': esModuloSeleccionado(modulo.id_modulo || modulo.idModulo || modulo.id)}">
+
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <input type="checkbox" [value]="modulo.id_modulo || modulo.idModulo || modulo.id"
+                [checked]="esModuloSeleccionado(modulo.id_modulo || modulo.idModulo || modulo.id)"
+                (change)="onModuloChange($event, modulo.id_modulo || modulo.idModulo || modulo.id)"
+                class="w-4 h-4 rounded border-gray-300 accent-[#be0f34] shrink-0 cursor-pointer mt-0.5">
+
+              <div class="min-w-0 flex-1">
+                <span class="text-xs font-bold text-gray-800 uppercase block truncate">
+                  {{ modulo.nombre_modulo || modulo.nombreModulo ||
+                  modulo.nombre }}
+                </span>
+                <span class="text-[10px] text-gray-500 line-clamp-2 block mt-0.5">
+                  {{ modulo.descripcion || 'Sin descripción disponible.' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="shrink-0 text-right">
+              <span
+                class="inline-block text-center text-[9px] font-bold px-2.5 py-1 rounded-md bg-red-50 text-[#be0f34] border border-red-100 uppercase tracking-wider">
+                {{ modulo.nombre_dificultad || modulo.nombreDificultad ||
+                'ESTÁNDAR' }}
+              </span>
+            </div>
+
+          </label>
+          }
+          } @else {
+          <div
+            class="text-center py-6 text-xs text-gray-400 font-medium border border-dashed border-gray-200 rounded-xl">
+            Cargando módulos disponibles...
+          </div>
+          }
+        </div>
+
+        <!-- Resumen selección -->
+        <div class="flex justify-between items-center text-xs pt-2 border-t border-gray-100">
+          <span class="font-bold text-gray-700">🔴 {{
+            modulosSeleccionadosIds.length || 0 }} módulos
+            seleccionados</span>
+          <button type="button" (click)="modulosSeleccionadosIds = []"
+            class="text-[10px] font-bold text-gray-400 hover:text-[#be0f34] cursor-pointer">
+            Limpiar selección
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- ================= PASO 5: RESUMEN Y CONFIRMACIÓN ================= -->
+      @if (pasoModal === 5) {
+      <div class="space-y-4">
+        <p class="text-xs text-gray-600 text-center">
+          Por favor, valida que los detalles de la capacitación sean correctos
+          antes de continuar.
+        </p>
+
+        <div class="bg-gray-100/70 p-4 rounded-2xl space-y-3 border border-gray-200/60">
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">🏷️
+              NOMBRE DEL
+              ENTRENAMIENTO</span>
+            <p class="text-sm font-black text-gray-800 uppercase">{{
+              formularioCapacitacion.get('nombreEntrenamiento')?.value }}</p>
+          </div>
+
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">📅
+              FECHA Y HORARIO</span>
+            <p class="text-xs font-bold text-gray-800">
+              {{ fechaSeleccionadaIso }} — {{
+              formularioCapacitacion.get('hora')?.value }} ({{
+              formularioCapacitacion.get('duracion')?.value }} min)
+            </p>
+          </div>
+
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">📋
+              MÓDULOS
+              SELECCIONADOS</span>
+            <p class="text-xs font-bold text-gray-700 mb-1.5">{{
+              modulosSeleccionadosIds.length || 0 }} módulos
+              asignados:</p>
+            <ul class="space-y-1.5 max-h-32 overflow-y-auto custom-scrollbar pr-1">
+              @for (modulo of modulosDesdeGet; track modulo.id) {
+              @if (esModuloSeleccionado(modulo.id_modulo || modulo.idModulo ||
+              modulo.id)) {
+              <li
+                class="text-xs text-gray-800 flex items-center justify-between bg-white p-2 rounded-lg border border-gray-200">
+                <span class="font-bold truncate">• {{ modulo.nombre_modulo ||
+                  modulo.nombreModulo || modulo.nombre
+                  }}</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-red-50 text-[#be0f34] uppercase shrink-0">
+                  {{ modulo.nombre_dificultad || modulo.nombreDificultad ||
+                  'ESTÁNDAR' }}
+                </span>
+              </li>
+              }
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+      }
+
+    </div>
+
+    <!-- PIE DE PÁGINA (BOTONES) -->
+    <div class="p-4 border-t border-gray-100 flex gap-2 bg-white shrink-0">
+      @if (pasoModal < 4) { <button type="button" (click)="pasoModal = pasoModal + 1"
+        [disabled]="!puedesAvanzarPasoActual()"
+        class="w-full py-3 bg-[#be0f34] text-white rounded-xl text-xs font-bold uppercase hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-sm">
+        Siguiente
+        </button>
+        }
+
+        @if (pasoModal === 4) {
+        <button type="button" (click)="pasoModal = 5"
+          [disabled]="!modulosSeleccionadosIds || modulosSeleccionadosIds.length === 0"
+          class="w-full py-3 bg-[#be0f34] text-white rounded-xl text-xs font-bold uppercase hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-sm">
+          Revisar y Confirmar
+        </button>
+        }
+
+        @if (pasoModal === 5) {
+        <button type="button" (click)="pasoModal = 4"
+          class="w-1/2 py-3 border border-gray-300 text-gray-600 rounded-xl text-xs font-bold uppercase hover:bg-gray-50 transition-colors cursor-pointer">
+          Volver
+        </button>
+
+        <button type="button" (click)="crearCapacitacion()" [disabled]="formularioCapacitacion.invalid"
+          class="w-1/2 py-3 bg-[#be0f34] text-white rounded-xl text-xs font-bold uppercase hover:bg-red-700 transition-all shadow-md disabled:opacity-50 cursor-pointer">
+          Sí, Confirmar
+        </button>
+        }
+    </div>
+
+  </div>
+</div>
+}

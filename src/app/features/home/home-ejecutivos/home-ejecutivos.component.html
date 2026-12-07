@@ -1,0 +1,354 @@
+<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+  <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+    <div class="animate-fade-in w-full text-left">
+
+      <header class="mb-12 items-center">
+        <h1 class="text-4xl font-bold-efv text-[#656861] text-on-surface tracking-tighter mb-2 uppercase">Capacitaciones Activas</h1>
+        <p class="text-secondary font-medium italic opacity-70">Listado de entrenamientos activos para el equipo de ventas.</p>
+      </header>
+
+      @if (cargando) {
+        <div class="flex justify-center items-center py-12">
+          <p class="text-gray-500 font-semibold">Cargando capacitación activa...</p>
+        </div>
+      } @else if (capacitacionActiva) {
+        <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-12">
+          <div class="p-6 font-bold-efv text-[#656861] border border-gray-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+              <div class="flex-grow">
+                <div class="flex items-center flex-wrap gap-4">
+                  <h3 class="text-xl md:text-2xl text-red-800 font-black uppercase tracking-tight">
+                    Capacitación: {{ capacitacionActiva.nombreCapacitacion }}
+                  </h3>
+
+                  <div class="flex gap-2">
+                    <button (click)="terminarSesion()" 
+                            class="group flex items-center px-3 py-1.5 text-brand-red rounded-lg text-[10px] border border-brand-red uppercase tracking-widest hover:bg-brand-red hover:text-white transition-all gap-2">
+                      Terminar Sesión
+                      <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none" />
+                      </svg>
+                    </button>
+
+                    <button class="group flex items-center px-3 py-1.5 text-brand-red rounded-lg text-[10px] border border-brand-red uppercase tracking-widest hover:bg-brand-red hover:text-white transition-all gap-2">
+                      Mensaje Global
+                      <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18 8.5c1.5 1 1.5 5 0 6M3 14.5v-5a1 1 0 0 1 1-1h3l5-3.5v13L7 14.5H4a1 1 0 0 1-1-1z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 8.5v7M21 7c2.5 2 2.5 8 0 10" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 mt-2">
+                  <svg class="w-8 h-8 text-gray-600" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M8.5 19v-1.5a4 4 0 0 1 8 0V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="5.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M2 19v-1a3.5 3.5 0 0 1 5.5-2.872" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="19.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M23 19v-1a3.5 3.5 0 0 0-5.5-2.872" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="text-sm font-bold"><strong>{{ capacitacionActiva.ejecutivos.length }}</strong> Ejecutivos participando</span>
+                </div>
+              </div>
+
+              <div class="px-3 py-2 text-white bg-brand-gray rounded-xl border border-brand-gray flex flex-col items-center gap-1 shrink-0">
+                <div class="font-bold-efv text-sm_m uppercase">CÓDIGO DE ACCESO</div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-5" viewBox="0 0 17 16" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 9C12.9853 9 15 6.98528 15 4.5C15 2.01472 12.9853 0 10.5 0C8.01475 0 6.00003 2.01472 6.00003 4.5C6.00003 5.38054 6.25294 6.20201 6.69008 6.89574L0.585815 13L3.58292 15.9971L4.99714 14.5829L3.41424 13L5.00003 11.4142L6.58292 12.9971L7.99714 11.5829L6.41424 10L8.10429 8.30995C8.79801 8.74709 9.61949 9 10.5 9ZM10.5 7C11.8807 7 13 5.88071 13 4.5C13 3.11929 11.8807 2 10.5 2C9.11932 2 8.00003 3.11929 8.00003 4.5C8.00003 5.88071 9.11932 7 10.5 7Z" fill="currentColor"></path>
+                  </svg>
+                  <span class="font-bold-efv tracking-widest uppercase text-xl whitespace-nowrap">{{ capacitacionActiva.claveCapacitacion }}</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="divide-y divide-gray-100">
+            <div class="p-6">
+              <table class="w-full text-left">
+                <thead class="hidden md:table-header-group bg-slate-50/50 text-[#656861] text-[9px] uppercase tracking-[0.2em] border-b border-slate-200 select-none">
+                  <tr>
+                    <th scope="col" class="p-4 px-6 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">Usuario</th>
+                    <th scope="col" class="p-4 px-6 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">Actividad actual</th>
+                    <th scope="col" class="p-4 px-6 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider">Score</th>
+                    <th scope="col" class="p-4 px-6 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Acciones</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (ejecutivo of capacitacionActiva.ejecutivos; track ejecutivo.idEjecutivo) {
+                  <tr class="flex flex-col md:table-row border-b border-gray-100 hover:bg-zinc-50 transition-colors text-brand-gray">
+
+                    <td class="md:p-4 flex justify-between md:table-cell py-2">
+                      <span class="text-xs font-bold text-gray-400 md:hidden uppercase tracking-wider">Usuario</span>
+                      <div>
+                        <p class="text-base font-black text-on-surface uppercase leading-tight">{{ ejecutivo.nombre }}</p>
+                        <p class="text-xs text-secondary font-medium mt-0.5">{{ ejecutivo.celular }}</p>
+                      </div>
+                    </td>
+
+                    <td class="md:p-4 flex justify-between md:table-cell py-2 items-center">
+                      <span class="text-xs font-bold text-gray-400 md:hidden uppercase tracking-wider">Actividad</span>
+                      <span class="font-semibold text-sm">{{ ejecutivo.actividadActual || 'EN CURSO' }}</span>
+                    </td>
+
+                    <td class="md:p-4 flex justify-between md:table-cell py-2 items-center">
+                      <span class="text-xs font-bold text-gray-400 md:hidden uppercase tracking-wider">Score</span>
+                      <span><strong>{{ ejecutivo.score ?? 0 }}</strong> <span class="text-xs"> PTS</span></span>
+                    </td>
+
+                    <td class="md:p-4 flex justify-end md:table-cell py-3 mt-2 md:mt-0 border-t md:border-0 border-gray-50">
+                      <div class="flex gap-2 justify-end">
+                        <button (click)="verDetalleEjecutivo(ejecutivo)" title="Ver detalle del ejecutivo" aria-label="Ver detalle del ejecutivo" class="w-12 h-12 flex items-center justify-center hover:text-brand-red transition-all active:scale-90">
+                          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </button>
+
+                        <button (click)="removerEjecutivo(ejecutivo)" title="Remover de sesión" aria-label="Remover de sesión" class="w-12 h-12 flex items-center justify-center hover:text-brand-red transition-all active:scale-90">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8">
+                            <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="26" cy="24" r="6" />
+                              <path d="M14 46v-3a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8v3z" />
+                              <line x1="42" y1="28" x2="52" y2="28" />
+                            </g>
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  } @empty {
+                  <tr>
+                    <td colspan="4" class="p-4">
+                      <div class="flex flex-col justify-center items-center w-full py-12 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
+                        <svg class="w-10 h-10 text-gray-400 mb-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <h3 class="text-sm font-semibold text-gray-700">Ningún ejecutivo se ha unido a la capacitación</h3>
+                      </div>
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="flex flex-col justify-center items-center w-full py-16 bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl text-center">
+          <div class="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center text-[#be0f34] mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-black text-gray-700 uppercase tracking-tight mb-1">No hay capacitaciones activas</h3>
+          <p class="text-sm text-gray-500 font-medium max-w-md">Actualmente no cuentas con ninguna sesión de entrenamiento activa asignada a tu perfil.</p>
+        </div>
+      }
+
+    </div>
+  </div>
+
+<!-- MODAL DE DETALLE DEL EJECUTIVO (ESTILO MODULAR RENOVADO) -->
+@if (modalDetalleAbierta) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md animate-fade-in">
+    <div class="bg-white rounded-[32px] shadow-2xl border border-gray-100 max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col relative">
+      
+      <!-- Header Modal -->
+      <div class="px-6 py-5 bg-gradient-to-r from-slate-50 via-white to-red-50/30 border-b border-gray-100 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 bg-gradient-to-br from-[#be0f34] to-red-800 text-white rounded-2xl flex items-center justify-center font-black text-sm shadow-md shadow-red-600/20">
+            {{ inicialEjecutivo }}
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-[#be0f34] uppercase tracking-widest block">EFECTIVALE — DETALLE DE AVANCE</span>
+            <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight leading-tight mt-0.5">
+              {{ ejecutivoSeleccionado?.nombre }}
+            </h2>
+            <p class="text-xs text-gray-500 font-medium flex items-center gap-1 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              Celular: {{ ejecutivoSeleccionado?.celular || 'No registrado' }}
+            </p>
+          </div>
+        </div>
+
+        <button (click)="cerrarModal()" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-red-50 text-gray-400 hover:text-[#be0f34] transition-all cursor-pointer font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo Modal / Contenedor Imprimible para PDF -->
+      <div id="reporte-pdf-content" class="p-6 overflow-y-auto space-y-5 bg-gray-50/50 flex-1 custom-scrollbar">
+        @if (cargandoDetalle) {
+          <div class="flex flex-col justify-center items-center py-16 space-y-3">
+            <div class="w-8 h-8 border-4 border-red-200 border-t-[#be0f34] rounded-full animate-spin"></div>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Cargando panel del ejecutivo...</p>
+          </div>
+        } @else if (panelDetalle) {
+          <!-- Banner Principal Capacitación -->
+          <div class="relative bg-gradient-to-r from-[#be0f34] to-red-900 text-white rounded-2xl p-5 shadow-xl shadow-red-900/10 overflow-hidden flex justify-between items-center">
+            <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <span class="inline-block text-[9px] font-black tracking-widest uppercase bg-white/20 text-white px-2.5 py-1 rounded-md mb-1.5 backdrop-blur-sm">
+                Plataforma Entrenador
+              </span>
+              <p class="text-lg sm:text-xl font-black uppercase tracking-wide leading-none">
+                {{ panelDetalle.nombreCapacitacion }}
+              </p>
+            </div>
+            <div class="relative z-10 hidden sm:flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/20">
+              <span class="text-xs font-black uppercase tracking-wider">{{ panelDetalle.modulos ? panelDetalle.modulos.length : 0 }} Intentos Realizados</span>
+            </div>
+          </div>
+
+          <!-- SECCIÓN: CONSULTAR MÓDULO (Selector Estilo Imagen 1) -->
+          <div class="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-sm space-y-2">
+            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">Consultar módulo</span>
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <select 
+                [value]="moduloSeleccionadoId" 
+                (change)="moduloSeleccionadoId = $any($event.target).value"
+                class="w-full text-xs font-bold bg-gray-50 text-gray-700 border border-gray-200 px-3.5 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#be0f34]/20 focus:border-[#be0f34]">
+                <option value="GENERAL">General - Todos los módulos</option>
+                @for (mod of modulosUnicos; track mod.idModulo) {
+                  <option [value]="mod.idModulo">{{ mod.nombreModulo }}</option>
+                }
+              </select>
+              
+              <button (click)="moduloSeleccionadoId = 'GENERAL'" class="w-full sm:w-auto px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                <span>📋</span> Ver todos
+              </button>
+            </div>
+          </div>
+
+          <!-- LISTADO DE MÓDULOS FILTRADOS -->
+          <div class="space-y-4">
+            @for (modulo of modulosFiltrados; track modulo.idModulo) {
+              <div class="p-5 rounded-2xl bg-white border border-gray-200/80 shadow-sm hover:shadow-md transition-all">
+                <div class="flex justify-between items-start gap-4 mb-3">
+                  <div class="flex items-center gap-3">
+                    <!-- Círculo Número de Módulo Estilizado -->
+                    <div class="w-10 h-10 rounded-full bg-[#be0f34] text-white font-black flex items-center justify-center text-sm shadow-md shrink-0">
+                      {{ modulo.idModulo < 10 ? ('0' + modulo.idModulo) : modulo.idModulo }}
+                    </div>
+                    <div>
+                      <h4 class="font-black text-base text-gray-900 uppercase tracking-tight">
+                        {{ modulo.nombreModulo }}
+                      </h4>
+                      <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold bg-red-50 text-[#be0f34] border border-red-100 rounded-md uppercase tracking-wider mt-1">
+                        Dificultad: {{ modulo.nombreDificultad }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Badge de Score -->
+                  <div class="text-right shrink-0 bg-gray-50 border border-gray-100 px-4 py-2 rounded-2xl">
+                    <span class="text-[9px] text-gray-400 uppercase font-bold block leading-none mb-1">Puntaje</span>
+                    <span class="text-xl font-black text-[#be0f34] leading-none">{{ modulo.mejorScore ?? 0 }} <span class="text-[10px]">PTS</span></span>
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center text-xs text-gray-500 font-medium pt-3 border-t border-gray-100">
+                  <span>Intentos realizados: <strong class="text-gray-900">{{ modulo.numIntentos }}</strong></span>
+
+                  @if (modulo.idUltimoIntento) {
+                    <button (click)="toggleDetalleModulo(modulo)"
+                            class="text-xs font-bold text-[#be0f34] hover:text-red-700 flex items-center gap-1.5 uppercase transition-colors cursor-pointer bg-red-50/50 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-100">
+                      {{ modulo.expandido ? '▲ Ocultar Detalle' : '▼ Consultar módulo / transcripción' }}
+                    </button>
+                  }
+                </div>
+
+                <!-- DESPLIEGUE DE LOGROS Y ÁREAS DE MEJORA -->
+                @if (modulo.expandido) {
+                  <div class="mt-4 pt-4 border-t border-gray-100 bg-gray-50/80 p-4 rounded-2xl space-y-3 animate-fade-in">
+                    @if (modulo.detalleIntento?.cargando) {
+                      <div class="flex items-center justify-center py-4 space-x-2">
+                        <div class="w-4 h-4 border-2 border-red-200 border-t-[#be0f34] rounded-full animate-spin"></div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Cargando desglose...</p>
+                      </div>
+                    } @else if (modulo.detalleIntento) {
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Logros -->
+                        <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200/80 shadow-xs">
+                          <h5 class="text-xs font-bold text-emerald-800 uppercase mb-2 flex items-center gap-1.5">
+                            <span class="w-4 h-4 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center text-[10px]">✓</span> Logros Destacados
+                          </h5>
+                          <ul class="space-y-1">
+                            @for (logro of modulo.detalleIntento.logrosList; track $index) {
+                              <li class="text-[11px] text-emerald-900 font-medium">• {{ logro }}</li>
+                            }
+                          </ul>
+                        </div>
+
+                        <!-- Áreas de Mejora -->
+                        <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200/80 shadow-xs">
+                          <h5 class="text-xs font-bold text-amber-800 uppercase mb-2 flex items-center gap-1.5">
+                            <span class="w-4 h-4 rounded-full bg-amber-200 text-amber-800 flex items-center justify-center text-[10px]">!</span> Áreas de Mejora
+                          </h5>
+                          <ul class="space-y-1">
+                            @for (mejora of modulo.detalleIntento.mejorasList; track $index) {
+                              <li class="text-[11px] text-amber-900 font-medium">• {{ mejora }}</li>
+                            }
+                          </ul>
+                        </div>
+                      </div>
+
+                      <!-- Transcripción -->
+                      @if (modulo.detalleIntento.transcripcion) {
+                        <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-xs mt-3">
+                          <h5 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Transcripción de la llamada:</h5>
+                          <div class="max-h-60 overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-2.5">
+                            @for (item of parsearTranscripcion(modulo.detalleIntento.transcripcion); track $index) {
+                              <div class="p-2.5 rounded-lg text-xs" 
+                                   [ngClass]="item.rol === 'USUARIO' ? 'bg-[#be0f34]/5 border border-[#be0f34]/20 ml-4' : 'bg-gray-50 border border-gray-200 mr-4'">
+                                <div class="flex justify-between font-bold mb-1" [ngClass]="item.rol === 'USUARIO' ? 'text-[#be0f34]' : 'text-gray-700'">
+                                  <span>{{ item.rol }}</span>
+                                  <span class="text-[10px] text-gray-400 font-normal">{{ item.hora }}</span>
+                                </div>
+                                <p class="text-gray-700 leading-relaxed">{{ item.mensaje }}</p>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            } @empty {
+              <div class="text-center py-10 bg-white rounded-2xl border border-dashed border-gray-200">
+                <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">No hay módulos registrados para este ejecutivo.</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-4 bg-white/90 backdrop-blur-md border-t border-gray-100 flex flex-col sm:flex-row items-center justify-end gap-3 shrink-0">
+        <button (click)="descargarPDF()"
+                [disabled]="!panelDetalle"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#be0f34] hover:bg-[#a70d2d] text-white font-black rounded-2xl text-xs uppercase tracking-wider shadow-lg shadow-red-600/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          Descargar Reporte (PDF)
+        </button>
+
+        <button (click)="cerrarModal()" class="w-full sm:w-auto px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+}
+
+</div>

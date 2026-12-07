@@ -1,0 +1,62 @@
+<div class="w-full flex items-center justify-center min-h-[75vh] p-4">
+    <div class="relative w-full max-w-2xl overflow-hidden bg-white shadow-xl shadow-gray-100 rounded-2xl">
+        <div class="w-full p-8 md:p-12 flex flex-col justify-center text-gray-700 bg-white rounded-2xl border border-gray-100">
+
+            <div class="mb-6 text-center">
+                <!-- Ícono superior en rojo institucional -->
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#be0f34]/10 mb-5 text-[#be0f34]">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7">
+                        <path d="M3 8L10.8906 13.2604C11.5624 13.7083 12.4376 13.7083 13.1094 13.2604L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <h4 class="text-3xl md:text-4xl text-gray-800 font-bold text-center uppercase mb-3 tracking-wide">
+                    Validar acceso
+                </h4>
+
+                <p class="text-sm font-medium text-gray-500 mb-6 max-w-md mx-auto px-4">
+                    Ingresa el código de acceso que se envió a tu correo <span class="font-bold text-gray-700">{{ correoFront }}</span>
+                </p>
+            </div>
+
+            <form [formGroup]="formValidar" (ngSubmit)="validar()" class="space-y-6 max-w-md mx-auto w-full">
+                <div class="relative group">
+                    <label class="block text-xs font-bold uppercase text-gray-700 mb-2 text-center tracking-wider">
+                        Código de Acceso
+                    </label>
+
+                    <div class="flex justify-center w-full">
+                        <input formControlName="codigo" 
+                            type="text" 
+                            maxlength="8" 
+                            placeholder="••••••••"
+                            class="w-[240px] px-4 py-3.5 border border-gray-200 bg-gray-50/50 text-center text-2xl text-[#be0f34]
+                                   rounded-xl shadow-sm tracking-[6px] font-bold placeholder-gray-300
+                                   focus:outline-none focus:border-[#be0f34] focus:ring-2 focus:ring-[#be0f34]/20 transition-all duration-200" />
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4 pt-4 pb-2 items-center">
+                    <!-- Botón principal de verificación -->
+                    <button type="submit"
+                        class="w-full justify-center group flex items-center gap-2 bg-[#be0f34] hover:bg-[#a00c2b] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-[#be0f34]/25 transition-all duration-200 uppercase tracking-wider text-sm cursor-pointer">
+                        Verificar Código
+                        <svg class="w-5 h-5 transform transition-transform group-hover:translate-x-1" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Botón de retorno -->
+                    <button type="button" (click)="loginSupervisor()"
+                        class="text-xs font-bold text-gray-500 hover:text-[#be0f34] transition-colors cursor-pointer text-center uppercase tracking-wider pt-2">
+                        Regresar
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

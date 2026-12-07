@@ -1,0 +1,279 @@
+<div class="max-w-[88rem] mx-auto p-6 space-y-7 w-full">
+    <div class="w-full z-10 p-6 md:p-12 max-w-7xl">
+        <div class="animate-fade-in w-full text-left">
+            
+            <header class="mb-8">
+                <h1 class="text-4xl font-black text-[#656861] tracking-tighter mb-2 uppercase">
+                    Historial de Sesiones
+                </h1>
+                <p class="text-gray-500 font-medium italic opacity-70">
+                    Revisa el rendimiento histórico de las capacitaciones finalizadas.
+                </p>
+            </header>
+
+            <!-- CONTROLES SUPERIORES: BUSCADOR, ESTADO Y PERIODO EN LA MISMA FILA -->
+            <div *ngIf="!loading && sesiones.length > 0" class="mb-6 space-y-4">
+                
+                <div class="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    
+                    <!-- 1. Buscador -->
+                    <div class="relative w-full lg:w-80">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            [(ngModel)]="busqueda" 
+                            (ngModelChange)="onFiltroChange()"
+                            placeholder="Buscar por nombre..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#be0f34] transition-colors"
+                        />
+                    </div>
+
+                    <!-- 2. Estado -->
+                    <div class="flex items-center gap-3 w-full lg:w-auto">
+                        <label class="text-xs font-bold uppercase text-gray-500 whitespace-nowrap">Estado:</label>
+                        <select 
+                            [(ngModel)]="filtroEstado" 
+                            (change)="onFiltroChange()"
+                            class="w-full lg:w-48 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-700 focus:outline-none focus:border-[#be0f34] transition-colors uppercase">
+                            <option value="TODOS">Todos</option>
+                            <option value="FINALIZADA">Finalizada</option>
+                            <option value="ACTIVA">Activa</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Periodo de Consulta al lado -->
+                    <div class="flex items-center gap-2 w-full lg:w-auto overflow-x-auto">
+                        <span class="text-xs font-black uppercase tracking-wider text-gray-500 whitespace-nowrap">
+                            PERIODO:
+                        </span>
+
+                        <div class="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-1.5 bg-gray-50 shrink-0">
+                            <!-- Icono Calendario -->
+                            <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+
+                            <!-- Input Fecha Inicio -->
+                            <input 
+                                type="date" 
+                                [(ngModel)]="fechaInicio" 
+                                (change)="onFiltroChange()"
+                                class="bg-transparent text-xs font-bold text-gray-700 focus:outline-none cursor-pointer"
+                            />
+
+                            <span class="text-xs text-gray-400 font-bold px-1">al</span>
+
+                            <!-- Input Fecha Fin -->
+                            <input 
+                                type="date" 
+                                [(ngModel)]="fechaFin" 
+                                (change)="onFiltroChange()"
+                                class="bg-transparent text-xs font-bold text-gray-700 focus:outline-none cursor-pointer"
+                            />
+
+                            <!-- Botón Limpiar Rango si hay fechas seleccionadas -->
+                            <button 
+                                *ngIf="fechaInicio || fechaFin" 
+                                (click)="limpiarFechas()" 
+                                title="Limpiar fechas"
+                                class="ml-2 text-xs text-red-600 hover:text-red-800 font-bold uppercase">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Mensajes de estado -->
+            <div *ngIf="loading" class="p-8 text-center text-gray-500 font-bold">
+                Cargando historial de sesiones...
+            </div>
+
+            <div *ngIf="error" class="p-4 bg-red-50 text-red-700 border border-red-200 rounded-xl text-center font-bold">
+                {{ error }}
+            </div>
+
+            <!-- Listado dinámico de Sesiones -->
+            <div *ngIf="!loading && sesionesFiltradas.length > 0" class="bg-white rounded-3xl text-[#656861] shadow-xl border border-gray-100 overflow-hidden">
+                <div class="divide-y divide-gray-100">
+                    
+                    <div *ngFor="let sesion of sesionesPaginadas" class="p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-zinc-50 transition-colors">
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center text-[#be0f34]">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />
+                                    <path d="M12 7v5l4 2" />
+                                </svg>
+                            </div>
+                            <div>
+                                <!-- Nombre de la capacitación con el color de texto solicitado -->
+                                <h3 class="text-xl text-gray-700 font-black uppercase tracking-tight">
+                                    {{ sesion.nombre }}
+                                </h3>
+                                <div class="flex flex-wrap items-center gap-3 mt-1 text-gray-500">
+                                    <div class="flex items-center gap-1">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="17" rx="2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path stroke-width="1.8" stroke-linecap="round" d="M3 9h18" />
+                                            <path stroke-width="1.8" stroke-linecap="round" d="M8 2v3M16 2v3" />
+                                        </svg>
+                                        <span class="text-xs font-bold uppercase tracking-wider">
+                                            {{ sesion.fechaActivacion | date:'dd MMM, yyyy — hh:mm a' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-1 border-l border-zinc-200 pl-3">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <rect x="3" y="3" width="7" height="7" rx="1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                            <rect x="14" y="3" width="7" height="7" rx="1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                            <rect x="3" y="14" width="7" height="7" rx="1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                            <rect x="14" y="14" width="7" height="7" rx="1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span class="text-xs font-bold uppercase tracking-wider">
+                                            {{ sesion.numModulos }} {{ sesion.numModulos === 1 ? 'Módulo' : 'Módulos' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button (click)="verDetalle(sesion.idSesion)"
+                                class="px-6 py-3 text-[#be0f34] rounded-xl text-xs font-bold border border-[#be0f34] uppercase tracking-widest hover:bg-[#be0f34] hover:text-white transition-all flex items-center gap-2">
+                                Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PAGINACIÓN -->
+                <div class="p-6 bg-slate-50 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs font-semibold text-gray-500 uppercase">
+                        Mostrando <strong class="text-gray-800">{{ inicioRegistro }}</strong> - <strong class="text-gray-800">{{ finRegistro }}</strong> de <strong class="text-gray-800">{{ sesionesFiltradas.length }}</strong> registros
+                    </p>
+
+                    <div class="flex items-center gap-2">
+                        <button 
+                            (click)="cambiarPagina(paginaActual - 1)" 
+                            [disabled]="paginaActual === 1"
+                            class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all uppercase">
+                            ← Anterior
+                        </button>
+
+                        <span class="text-xs font-bold text-gray-700 px-3">
+                            Página {{ paginaActual }} de {{ totalPaginas }}
+                        </span>
+
+                        <button 
+                            (click)="cambiarPagina(paginaActual + 1)" 
+                            [disabled]="paginaActual >= totalPaginas"
+                            class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all uppercase">
+                            Siguiente →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sin resultados -->
+            <div *ngIf="!loading && sesiones.length > 0 && sesionesFiltradas.length === 0" class="p-12 text-center bg-white rounded-3xl border border-gray-100">
+                <p class="text-gray-500 font-bold uppercase text-sm">No se encontraron sesiones que coincidan con la búsqueda o el periodo seleccionado.</p>
+            </div>
+
+            <div *ngIf="!loading && sesiones.length === 0 && !error" class="p-8 text-center text-gray-500">
+                No hay sesiones registradas en el historial.
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE DETALLE DE LA SESIÓN -->
+<div *ngIf="detalleSeleccionado" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden my-8">
+        
+        <div class="bg-gray-50 border-b border-gray-200 px-8 py-6 flex justify-between items-center">
+            <div>
+                <span class="bg-red-100 text-[#be0f34] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest">
+                    Clave: {{ detalleSeleccionado.clave }}
+                </span>
+                <h2 class="text-3xl font-black text-gray-800 uppercase mt-2">
+                    {{ detalleSeleccionado.nombre }}
+                </h2>
+            </div>
+            <button (click)="cerrarModal()" class="text-gray-400 hover:text-gray-600 transition-colors p-2">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-8 space-y-8 max-h-[75vh] overflow-y-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-zinc-50 p-6 rounded-2xl border border-zinc-200">
+                <div>
+                    <p class="text-xs uppercase font-bold text-gray-400">Estado</p>
+                    <p class="text-sm font-bold text-gray-800 capitalize">{{ detalleSeleccionado.estado }}</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase font-bold text-gray-400">Fecha de Activación</p>
+                    <p class="text-sm font-bold text-gray-800">{{ detalleSeleccionado.fechaActivacion | date:'dd/MM/yyyy hh:mm a' }}</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase font-bold text-gray-400">Fecha de Cierre</p>
+                    <p class="text-sm font-bold text-gray-800">{{ detalleSeleccionado.fechaFin | date:'dd/MM/yyyy hh:mm a' }}</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-black text-gray-800 uppercase tracking-wide mb-4">
+                    Módulos Asignados ({{ detalleSeleccionado.modulos.length }})
+                </h3>
+                <div class="space-y-4">
+                    <div *ngFor="let modulo of detalleSeleccionado.modulos" class="p-5 bg-white border border-gray-200 rounded-2xl shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-gray-700 uppercase">{{ modulo.nombreModulo }}</h4>
+                            <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-semibold capitalize">
+                                {{ modulo.nombreDificultad }}
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">{{ modulo.descripcionLead }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-black text-gray-800 uppercase tracking-wide mb-4">
+                    Ejecutivos Participantes ({{ detalleSeleccionado.executives.length }})
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div *ngFor="let ejecutivo of detalleSeleccionado.executives" class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center font-bold text-[#be0f34]">
+                                {{ ejecutivo.nombre.charAt(0) }}
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">{{ ejecutivo.nombre }}</p>
+                                <p class="text-xs text-gray-500">{{ ejecutivo.celular }}</p>
+                            </div>
+                        </div>
+                        <span [ngClass]="ejecutivo.aceptado ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'" class="px-3 py-1 rounded-full text-xs font-bold">
+                            {{ ejecutivo.aceptado ? 'Aceptado' : 'Pendiente' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-50 border-t border-gray-200 px-8 py-4 flex justify-end">
+            <button (click)="cerrarModal()" class="px-6 py-2.5 bg-gray-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-gray-900 transition-colors">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>

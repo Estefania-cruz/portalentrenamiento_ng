@@ -1,0 +1,62 @@
+<div class="w-full flex items-center justify-center min-h-[75vh] p-4">
+    <div class="relative w-full max-w-2xl overflow-hidden bg-white shadow-xl shadow-gray-100 rounded-2xl">
+        <div class="w-full p-8 md:p-12 flex flex-col justify-center text-gray-700 bg-white rounded-2xl border border-gray-100">
+
+            <div class="mb-6 text-center">
+                <!-- Ícono superior con fondo y color en rojo institucional -->
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#be0f34]/10 mb-5 text-[#be0f34]">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="w-7 h-7">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2ZM9 7C9 5.34315 10.3431 4 12 4C13.6569 4 15 5.34315 15 7C15 8.65685 13.6569 10 12 10C10.3431 10 9 8.65685 9 7Z"
+                            fill="currentColor"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.2713 18.3456C5.59013 16.0357 8.52834 14 12 14C15.4717 14 18.4099 16.0357 19.7287 18.3456C20.0833 18.9668 19.8685 19.7597 19.2473 20.1143C18.6261 20.4689 17.8332 20.2541 17.4786 19.6329C16.5168 17.9472 14.3312 16 12 16C9.66876 16 7.48321 17.9472 6.52144 19.6329C6.16684 20.2541 5.37395 20.4689 4.75275 20.1143C4.13154 19.7597 3.91672 18.9668 4.2713 18.3456Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+
+                <h4 class="text-3xl md:text-4xl text-gray-800 font-bold text-center uppercase mb-3 tracking-wide">
+                    Acceso para Vendedores
+                </h4>
+
+                <p class="text-sm font-medium text-gray-500 mb-6 max-w-md mx-auto">
+                    Ingresa el código proporcionado por tu supervisor para comenzar tu evaluación
+                </p>
+            </div>
+
+            <form [formGroup]="formLogin" (ngSubmit)="login()" class="space-y-6 max-w-md mx-auto w-full">
+                <div class="relative group">
+                    <label class="block mb-2 text-xs font-bold text-gray-700 uppercase tracking-wider text-center">
+                        Código de sesión
+                    </label>
+                    <input formControlName="codigo" maxlength="15"
+                        oninput="this.value = this.value.replace(/[^A-Za-z0-9\-]/g, '');"
+                        class="w-full px-4 py-3.5 text-center text-xl font-bold border border-gray-300 rounded-xl focus:outline-none focus:border-[#be0f34] focus:ring-2 focus:ring-[#be0f34]/20 uppercase tracking-widest text-gray-800 placeholder-gray-400 transition-all"
+                        placeholder="Ej: EFC-4821" type="text" />
+                </div>
+
+                <div class="flex flex-col gap-4 pt-2 pb-2 items-center">
+                    <!-- Botón Ingresar en Rojo Institucional con sombra y animación -->
+                    <button
+                        class="w-full justify-center group flex items-center gap-2 bg-[#be0f34] hover:bg-[#a00c2b] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-[#be0f34]/25 transition-all duration-200 uppercase tracking-wider text-sm cursor-pointer"
+                        type="submit">
+                        INGRESAR
+                        <svg class="w-5 h-5 transform transition-transform group-hover:translate-x-1" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Enlace de supervisor con efecto hover en rojo -->
+                    <button type="button" (click)="loginSupervisor()"
+                        class="text-xs font-bold text-gray-500 hover:text-[#be0f34] transition-colors cursor-pointer text-center uppercase tracking-wider pt-2">
+                        Ingresar como supervisor
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

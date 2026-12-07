@@ -1,0 +1,66 @@
+﻿import { Component, HostListener } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgClass, NgIf, NgFor } from '@angular/common';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+
+export interface MenuItem {
+  label: string;
+  icon: SafeHtml;
+  action: () => void;
+  danger?: boolean;
+}
+
+@Component({
+  selector: 'app-navbar',
+  imports: [NgClass, NgIf, NgFor],
+  templateUrl: './navbar.component.html',
+  styleUrl: './navbar.component.scss'
+})
+export class NavbarComponent {
+  menuOpen = false;
+
+  menuItems: MenuItem[];
+
+  constructor(private router: Router, private sanitizer: DomSanitizer) {
+    this.menuItems = [
+      {
+        label: 'Información',
+        icon: this.sanitizer.bypassSecurityTrustHtml(`
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4m0 4h.01"/>
+          </svg>`),
+        action: () => {}
+      },
+      {
+        label: 'Cerrar sesión',
+        icon: this.sanitizer.bypassSecurityTrustHtml(`
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>`),
+        action: () => this.logOut(),
+        danger: true
+      }
+    ];
+  }
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('#menu-wrapper')) {
+      this.menuOpen = false;
+    }
+  }
+
+  logOut(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('correo');
+    localStorage.removeItem('idRol');
+    this.router.navigate(['/login']);
+  }
+}
